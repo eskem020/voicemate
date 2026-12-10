@@ -48,3 +48,11 @@ Adapted from the existing project sources, preserving their supplied files:
 - https://github.com/Cluelssly/clefttune_admin-main (commit d37a693b0a9781e6ed34089d7545425711627bb5)
 
 The repository account identifies this IT415 copy?s maintainer; it does not replace the original contributors? authorship.
+
+## Verification (10 December 2026)
+
+Run `flutter test` from each application folder. The current suite has six user tests and one administrator test, covering responsive landing content, navigation into sign-in, recognition-confidence filtering, text similarity, preserving text when cloud correction is unavailable, learning/removing whole-word corrections, and administrator empty-password validation. All seven passed locally.
+
+Separate live Firebase REST checks passed 25 checks for user/admin password sign-in, owner/admin record access, correction and notification persistence, translation/training records, feedback and temporary-record cleanup. These checks do not measure speech recognition accuracy.
+
+The live user website was checked in Chrome with a designated test account. Translation, training, history, cloud, notifications, progress and rating pages rendered. A correction was saved through the UI and remained visible after a page reload; sign-in also persisted. Live microphone recognition, a recorded training session and administrator dashboard browser checks remain pending. Claude cloud correction and Azure pronunciation assessment are not configured; local learned corrections are tested separately.

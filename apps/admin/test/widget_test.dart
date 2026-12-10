@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../lib/main.dart'; // relative import — no package name needed for tests
+import '../lib/landingpage.dart';
 
 void main() {
-  testWidgets('MyApp builds without errors', (WidgetTester tester) async {
-    // Just verify the app widget tree builds successfully.
-    await tester.pumpWidget(const MyApp());
-    expect(find.byType(MaterialApp), findsOneWidget);
+  testWidgets('Admin sign-in validates an empty password', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1280, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const MaterialApp(home: AdminLandingPage()));
+    final password = find.byType(TextField);
+    expect(password, findsOneWidget);
+    expect(tester.widget<TextField>(password).obscureText, isTrue);
+    await tester.tap(find.text('Sign In'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Please enter your password.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
