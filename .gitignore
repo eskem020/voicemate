@@ -1,0 +1,11 @@
+**/.dart_tool/
+**/build/
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/*PRIVATE*
+**/key.properties
+**/*.jks
+**/*.keystore
+.DS_Store

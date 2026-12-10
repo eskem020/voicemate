@@ -1,0 +1,43 @@
+# VoiceMate
+
+VOICEMATE: A WEB-BASED USER-TRAINED SPEECH-TO-TEXT TRANSLATOR FOR CLEFT PALATE SPEECH
+
+IT 415 ? Application Development and Emerging Technologies
+Davao del Norte State College, Institute of Computing
+
+## Source layout
+
+- `apps/user`: Flutter user application, including speech recognition, user-trained corrections, training and progress screens.
+- `apps/admin`: Flutter administrator dashboard for user records, feedback and badges.
+
+This repository contains Acido?s separate IT415 copy. Both web clients use Firebase project `voicemate-c74ef`. The original capstone project and hosting remain separate.
+
+## Run locally
+
+Install a Flutter SDK with Dart 3.11.5 or later, then run the following from either `apps/user` or `apps/admin`:
+
+```sh
+flutter pub get
+flutter run -d chrome
+```
+
+Build each web application separately with `flutter build web --release`; its output is in that app?s `build/web` directory. Deploy the two outputs to separate web sites and add their domains to Firebase Authentication?s authorized domains. Google sign-in requires the Google provider to be enabled.
+
+## Firebase and administrator access
+
+Web Firebase options are in each app?s `lib/firebase_options.dart`. Client Firebase configuration identifies the project; access is enforced by Firebase Authentication and Firestore rules. Administrator credentials are handed over privately and are not included here. The admin login uses the dedicated IT415 administrator email; it can be overridden at build time with `--dart-define=VOICEMATE_ADMIN_EMAIL=...`.
+
+Review Firestore rules before deployment. The IT415 database and authentication accounts have been copied to the separate project. Private exports, password hashes, OAuth credentials and migration backups are excluded from this repository.
+
+## Current limitations
+
+The web sources have not yet been built or deployed from this repository. Flutter build and runtime checks remain pending. Android/native Firebase options and platform files still refer to the upstream project and require separate registration before producing an IT415 native build. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
+
+## Source provenance
+
+Adapted from the existing project sources, preserving their supplied files:
+
+- https://github.com/Cluelssly/CleftTune-Flutter-app (commit d5c99c9b73fcc4e9cc918034c2bf284ac310ba38)
+- https://github.com/Cluelssly/clefttune_admin-main (commit d37a693b0a9781e6ed34089d7545425711627bb5)
+
+The repository account identifies this IT415 copy?s maintainer; it does not replace the original contributors? authorship.

@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.uid == 'voicemate-it415-acido-admin';
+    }
+
+    match /translations/{translationId} {
+      allow create: if signedIn()
+                    && request.resource.data.userId == request.auth.uid;
+      allow read: if signedIn()
+                  && (resource.data.userId == request.auth.uid || isAdmin());
+      allow delete: if signedIn()
+                    && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if signedIn()
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn()
+                  && (request.auth.uid == userId || isAdmin());
+      allow create, update: if signedIn()
+                            && request.auth.uid == userId;
+      allow delete: if signedIn()
+                    && (request.auth.uid == userId || isAdmin());
+
+      // Badge records: users/{uid}/badgeRecords/{badgeId}
+      match /badgeRecords/{badgeId} {
+        allow read: if signedIn()
+                    && (request.auth.uid == userId || isAdmin());
+        allow write: if signedIn()
+                     && (request.auth.uid == userId || isAdmin());
+      }
+
+      // Streak and level summary: users/{uid}/records/progress
+      match /records/{recordId} {
+        allow read: if signedIn()
+                    && (request.auth.uid == userId || isAdmin());
+        allow write: if signedIn()
+                     && (request.auth.uid == userId || isAdmin());
+      }
+
+      // Everything else under users/{uid} (notifications, corrections, etc.)
+      match /{document=**} {
+        allow read: if signedIn()
+                    && (request.auth.uid == userId || isAdmin());
+        allow write: if signedIn()
+                     && (request.auth.uid == userId || isAdmin());
+      }
+    }
+
+    match /progress/{userId} {
+      allow read: if signedIn()
+                  && (request.auth.uid == userId || isAdmin());
+      allow create, update: if signedIn()
+                            && request.auth.uid == userId;
+      allow delete: if signedIn()
+                    && (request.auth.uid == userId || isAdmin());
+    }
+
+    match /training_sessions/{sessionId} {
+      allow create: if signedIn()
+                    && request.resource.data.user_id == request.auth.uid;
+      allow read: if signedIn()
+                  && (resource.data.user_id == request.auth.uid || isAdmin());
+      allow delete: if signedIn()
+                    && (resource.data.user_id == request.auth.uid || isAdmin());
+      allow update: if signedIn()
+                    && resource.data.user_id == request.auth.uid
+                    && request.resource.data.user_id == request.auth.uid;
+    }
+
+    match /notifications/{id} {
+  allow read, write: if isAdmin();
+}
+match /admin_meta/{id} {
+  allow read, write: if isAdmin();
+}
+
+    match /feedback/{feedbackId} {
+      allow create: if signedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.rating is int
+                    && request.resource.data.rating >= 0
+                    && request.resource.data.rating <= 5
+                    && request.resource.data.message is string;
+      allow read, delete: if isAdmin();
+    }
+
+    match /badges/{badgeId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
