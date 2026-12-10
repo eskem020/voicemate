@@ -1722,11 +1722,11 @@ class _UserRowReadOnly extends StatelessWidget {
 class BadgesPage extends StatefulWidget {
   final VoidCallback? onChanged;
   const BadgesPage({super.key, this.onChanged});
- 
+
   @override
   State<BadgesPage> createState() => _BadgesPageState();
 }
- 
+
 class _BadgesPageState extends State<BadgesPage> {
   // Preset color swatches for the color picker
   static const _colorSwatches = [
@@ -1743,7 +1743,7 @@ class _BadgesPageState extends State<BadgesPage> {
     Color(0xFFDB2777),
     Color(0xFF0F766E),
   ];
- 
+
   // Default tasks for a brand-new badge (admin can change all of them)
   static const _defaultTasks = <BadgeTask>[
     BadgeTask(type: BadgeTaskType.streak, target: 3),
@@ -1752,7 +1752,7 @@ class _BadgesPageState extends State<BadgesPage> {
     BadgeTask(type: BadgeTaskType.phonemeDrill, target: 3, minScore: 70),
     BadgeTask(type: BadgeTaskType.streak, target: 7),
   ];
- 
+
   /// Loads the structured tasks of an existing badge from Firestore.
   Future<List<BadgeTask>> _loadTaskDefs(String badgeId) async {
     try {
@@ -1768,32 +1768,32 @@ class _BadgesPageState extends State<BadgesPage> {
     } catch (_) {}
     return List<BadgeTask>.from(_defaultTasks);
   }
- 
+
   // ── CREATE / EDIT dialog ──────────────────────────────────────
   Future<void> _openBadgeForm({BadgeTier? existing}) async {
     final isEdit = existing != null;
- 
+
     final taskDefs = isEdit
         ? await _loadTaskDefs(existing.id)
         : List<BadgeTask>.from(_defaultTasks);
     if (!mounted) return;
- 
+
     final emojiCtrl = TextEditingController(text: existing?.emoji ?? '🏅');
     final labelCtrl = TextEditingController(text: existing?.label ?? '');
     final levelCtrl = TextEditingController(
       text: existing?.minLevel.toString() ?? '0',
     );
     Color selectedColor = existing?.color ?? kAccent;
- 
+
     // Exactly 5 structured task rows
     final taskTypes = taskDefs.map((t) => t.type).toList();
     final targetCtrls = taskDefs
         .map((t) => TextEditingController(text: t.target.toString()))
         .toList();
     final minScores = taskDefs.map((t) => t.minScore).toList();
- 
+
     final formKey = GlobalKey<FormState>();
- 
+
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -1843,7 +1843,7 @@ class _BadgesPageState extends State<BadgesPage> {
                   children: [
                     const Divider(color: kBorder),
                     const SizedBox(height: 12),
- 
+
                     // Live preview
                     Center(
                       child: Container(
@@ -1869,7 +1869,7 @@ class _BadgesPageState extends State<BadgesPage> {
                       ),
                     ),
                     const SizedBox(height: 16),
- 
+
                     // Emoji + Label row
                     Row(
                       children: [
@@ -1896,7 +1896,7 @@ class _BadgesPageState extends State<BadgesPage> {
                         ),
                       ],
                     ),
- 
+
                     // Min level
                     _BadgeFormField(
                       ctrl: levelCtrl,
@@ -1911,7 +1911,7 @@ class _BadgesPageState extends State<BadgesPage> {
                         return null;
                       },
                     ),
- 
+
                     // Color picker
                     Align(
                       alignment: Alignment.centerLeft,
@@ -1967,7 +1967,7 @@ class _BadgesPageState extends State<BadgesPage> {
                       }).toList(),
                     ),
                     const SizedBox(height: 20),
- 
+
                     // Auto-checked tasks (exactly 5)
                     Align(
                       alignment: Alignment.centerLeft,
@@ -2160,7 +2160,7 @@ class _BadgesPageState extends State<BadgesPage> {
               label: Text(isEdit ? 'Save Changes' : 'Create Badge'),
               onPressed: () async {
                 if (!formKey.currentState!.validate()) return;
- 
+
                 final defs = List<BadgeTask>.generate(
                   5,
                   (i) => BadgeTask(
@@ -2179,7 +2179,7 @@ class _BadgesPageState extends State<BadgesPage> {
                   color: selectedColor,
                   tasks: tasks,
                 );
- 
+
                 try {
                   final data = <String, dynamic>{
                     'badge_id': badge.id,
@@ -2208,7 +2208,7 @@ class _BadgesPageState extends State<BadgesPage> {
                   }
                   return;
                 }
- 
+
                 // The live badges stream in AdminShell updates the list.
                 widget.onChanged?.call();
                 if (ctx.mounted) Navigator.pop(ctx);
@@ -2219,7 +2219,7 @@ class _BadgesPageState extends State<BadgesPage> {
       ),
     );
   }
- 
+
   InputDecoration _taskDecoration({String? hint}) => InputDecoration(
     hintText: hint,
     hintStyle: const TextStyle(color: kBorder, fontSize: 12),
@@ -2248,7 +2248,7 @@ class _BadgesPageState extends State<BadgesPage> {
       borderSide: const BorderSide(color: kRose, width: 1.5),
     ),
   );
- 
+
   // ── VIEW tasks dialog ─────────────────────────────────────────
   void _showTasks(BadgeTier badge) {
     showDialog(
@@ -2345,7 +2345,7 @@ class _BadgesPageState extends State<BadgesPage> {
       ),
     );
   }
- 
+
   // ── DELETE confirm ────────────────────────────────────────────
   void _confirmDelete(BadgeTier badge) {
     showDialog(
@@ -2423,13 +2423,13 @@ class _BadgesPageState extends State<BadgesPage> {
       ),
     );
   }
- 
+
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 800;
     final sorted = [...badgeTiers]
       ..sort((a, b) => a.minLevel.compareTo(b.minLevel));
- 
+
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         isMobile ? 16 : 28,
@@ -2471,7 +2471,7 @@ class _BadgesPageState extends State<BadgesPage> {
             ],
           ),
           const SizedBox(height: 8),
- 
+
           // Info banner
           Container(
             width: double.infinity,
@@ -2498,7 +2498,7 @@ class _BadgesPageState extends State<BadgesPage> {
               ],
             ),
           ),
- 
+
           // Badge cards grid
           LayoutBuilder(
             builder: (ctx, constraints) {
@@ -2538,9 +2538,9 @@ class _BadgesPageState extends State<BadgesPage> {
               );
             },
           ),
- 
+
           const SizedBox(height: 20),
- 
+
           // Preview: which badge each Firestore user holds
           _Card(
             child: Column(
@@ -2614,7 +2614,7 @@ class _BadgesPageState extends State<BadgesPage> {
     );
   }
 }
- 
+
 class _BadgeCard extends StatelessWidget {
   final BadgeTier tier;
   final int rank;
@@ -2628,13 +2628,13 @@ class _BadgeCard extends StatelessWidget {
     required this.onDelete,
     required this.onTasks,
   });
- 
+
   @override
   Widget build(BuildContext context) {
     // Users who have actually earned this tier in the app.
     final holders = sampleUsers.where((u) => u.badgeId == tier.id).length;
     final filledTasks = tier.tasks.where((t) => t.trim().isNotEmpty).length;
- 
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -2749,7 +2749,7 @@ class _BadgeCard extends StatelessWidget {
     );
   }
 }
- 
+
 // ── Badge form field (inline) ──────────────────────────────────────
 class _BadgeFormField extends StatelessWidget {
   final TextEditingController ctrl;
@@ -2757,7 +2757,7 @@ class _BadgeFormField extends StatelessWidget {
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
   final ValueChanged<String>? onChanged;
- 
+
   const _BadgeFormField({
     required this.ctrl,
     required this.label,
@@ -2766,7 +2766,7 @@ class _BadgeFormField extends StatelessWidget {
     this.validator,
     this.onChanged,
   });
- 
+
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
@@ -2824,15 +2824,15 @@ class _BadgeFormField extends StatelessWidget {
     ),
   );
 }
- 
+
 // ── Auto-check task model (admin side: only defines the rules) ─────
 // The user app evaluates these rules; this app only creates/edits them.
- 
+
 /// Score thresholds the admin can pick for phoneme drill tasks.
 const List<int> kPhonemeThresholds = [50, 60, 70, 80, 90, 100];
- 
+
 enum BadgeTaskType { streak, newWord, trainingSession, phonemeDrill }
- 
+
 extension BadgeTaskTypeX on BadgeTaskType {
   String get label {
     switch (this) {
@@ -2846,7 +2846,7 @@ extension BadgeTaskTypeX on BadgeTaskType {
         return 'Score % on phoneme drills';
     }
   }
- 
+
   String get targetHint {
     switch (this) {
       case BadgeTaskType.streak:
@@ -2859,24 +2859,24 @@ extension BadgeTaskTypeX on BadgeTaskType {
         return 'Drills';
     }
   }
- 
+
   static BadgeTaskType parse(String? s) => BadgeTaskType.values.firstWhere(
     (t) => t.name == s,
     orElse: () => BadgeTaskType.newWord,
   );
 }
- 
+
 class BadgeTask {
   final BadgeTaskType type;
   final int target;
   final int minScore; // only used by phonemeDrill
- 
+
   const BadgeTask({
     required this.type,
     required this.target,
     this.minScore = 70,
   });
- 
+
   String get title {
     switch (type) {
       case BadgeTaskType.streak:
@@ -2889,21 +2889,21 @@ class BadgeTask {
         return 'Score $minScore%+ on $target phoneme drill${target == 1 ? '' : 's'}';
     }
   }
- 
+
   Map<String, dynamic> toMap() => {
     'type': type.name,
     'target': target,
     'min_score': minScore,
     'title': title,
   };
- 
+
   factory BadgeTask.fromMap(Map<String, dynamic> m) => BadgeTask(
     type: BadgeTaskTypeX.parse(m['type'] as String?),
     target: (m['target'] as num?)?.toInt() ?? 1,
     minScore: (m['min_score'] as num?)?.toInt() ?? 70,
   );
 }
- 
+
 
 // ═══════════════════════════════════════════════════════════════════
 // PAGE: LEADERBOARD
