@@ -47,3 +47,5 @@ app.*.map.json
 # Firebase Functions generated files
 /functions/node_modules/
 /functions/lib/
+.vercel
+.env*
