@@ -5,6 +5,13 @@ VOICEMATE: A WEB-BASED USER-TRAINED SPEECH-TO-TEXT TRANSLATOR FOR CLEFT PALATE S
 IT 415 ? Application Development and Emerging Technologies
 Davao del Norte State College, Institute of Computing
 
+## Live websites
+
+- User application: https://voicemate-it415.vercel.app/
+- Administrator dashboard: https://voicemate-admin-it415.vercel.app/
+
+Both are deployed in Acido's Vercel team (`eskem`) and connected to this repository. Administrator credentials are provided privately.
+
 ## Source layout
 
 - `apps/user`: Flutter user application, including speech recognition, user-trained corrections, training and progress screens.
@@ -31,7 +38,7 @@ Review Firestore rules before deployment. The IT415 database and authentication 
 
 ## Current limitations
 
-The web sources have not yet been built or deployed from this repository. Flutter build and runtime checks remain pending. Android/native Firebase options and platform files still refer to the upstream project and require separate registration before producing an IT415 native build. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
+Both Flutter web release builds passed on Vercel using Flutter 3.50.2. Both production URLs return HTTP 200. Initial page rendering is checked separately from authenticated feature testing; a complete feature regression test remains pending. Android/native Firebase options and platform files still refer to the upstream project and require separate registration before producing an IT415 native build. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
 
 ## Source provenance
 

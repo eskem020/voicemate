@@ -32,4 +32,4 @@ For Android, run `flutter run` with an Android device or emulator.
 
 The IT415 web build uses Acido's dedicated Firebase project and administrator account. The default login email is Acido's institutional address; it can be overridden with `--dart-define=VOICEMATE_ADMIN_EMAIL=...`. No password is stored in source. Credentials are delivered separately in the local protected handoff file.
 
-This branch has not been deployed. The original/main capstone hosting and Firebase project are unchanged. Native Android Firebase configuration remains from the upstream source and must be separately registered/reconfigured before producing an IT415 Android build; the current IT415 target is web.
+IT415 web dashboard: https://voicemate-admin-it415.vercel.app/ . Its release build passed on Vercel. The original/main capstone hosting and Firebase project are unchanged. Native Android Firebase configuration remains from the upstream source and must be separately registered/reconfigured before producing an IT415 Android build; the current IT415 target is web.
