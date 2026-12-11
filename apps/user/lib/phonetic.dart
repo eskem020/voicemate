@@ -662,7 +662,7 @@ class _TrainedVoiceScreenState extends State<TrainedVoiceScreen>
     // Badge tasks: one finished session + one scored phoneme drill
     await BadgeTracker.trainingSessionCompleted();
     await BadgeTracker.phonemeDrillScored(phoneme.clarityScore);
-    await NotificationHelper.trainingCompleted(accuracy: _trainingProgress * 100);
+    await NotificationHelper.trainingCompleted(clarity: sessionAccuracyLevel);
   }
 
   // ── Word correction sheet ────────────────────────────────────────────────

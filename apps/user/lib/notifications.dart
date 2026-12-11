@@ -67,15 +67,15 @@ class NotificationHelper {
   static Future<void> trainingStarted() => send(
     auditAction: 'training_started',
     title: 'Voice Training Started',
-    body:  'VoiceMate is now learning your voice. This may take a few moments.',
+    body:  'Speak clearly to complete a training session.',
     type:  'training',
   );
-  static Future<void> trainingCompleted({double? accuracy}) => send(
+  static Future<void> trainingCompleted({double? clarity}) => send(
     auditAction: 'training_completed',
     title: 'Training Complete ✅',
-    body:  accuracy != null
-        ? 'Your voice model improved to ${accuracy.toStringAsFixed(1)}% accuracy.'
-        : 'Your AI voice model has been updated successfully.',
+    body:  clarity != null
+        ? 'Training session saved. Estimated speech clarity: ${clarity.toStringAsFixed(0)}%.'
+        : 'Your training session has been saved.',
     type:  'training',
   );
   static Future<void> trainingFailed() => send(

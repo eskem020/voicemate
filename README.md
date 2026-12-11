@@ -38,7 +38,7 @@ Review Firestore rules before deployment. The IT415 database and authentication 
 
 ## Current limitations
 
-Both Flutter web release builds passed on Vercel using Flutter 3.50.2. Both production URLs return HTTP 200. Initial page rendering is checked separately from authenticated feature testing; a complete feature regression test remains pending. The user Android application now targets the separate IT415 Firebase project. Installation, Google sign-in and actual microphone checks on a physical phone remain pending. iOS and administrator native targets are not configured for IT415. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
+Both Flutter web release builds passed on Vercel using Flutter 3.50.2. Both production URLs return HTTP 200. Initial page rendering is checked separately from authenticated feature testing; a complete feature regression test remains pending. The user Android application now targets the separate IT415 Firebase project. Installation, email/password sign-in and actual microphone/training workflows were verified on an Infinix Android phone. Native Google sign-in remains pending. iOS and administrator native targets are not configured for IT415. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
 
 ## Source provenance
 
@@ -114,4 +114,11 @@ Use JDK 17, Gradle 9.3.1, Android Gradle Plugin 9.1.1, Android SDK 36 and NDK 28
 Android declares internet, microphone, speech-recognition service visibility and Bluetooth headset permissions. The user must grant applicable runtime permissions on the device. Use an available Android speech-recognition service; actual microphone behavior and Google sign-in must be checked on the installed app. Email/password verification uses the same accounts and server-side verified-email gate as the web client. A compiled APK alone does not prove those physical-device tests passed.
 
 
-Android release verification: version 1.0.0+1 compiled successfully as a signed universal APK for ARMv7, ARM64 and x86-64. Static checks confirmed the application ID, VoiceMate label, microphone/internet permissions, packaged Flutter code/assets, non-debuggable release flag and the registered release certificate. Physical-device installation, speech recognition and Google sign-in remain pending; no successful phone test is claimed.
+Android release verification: version 1.0.0+1 compiled successfully as a signed universal APK for ARMv7, ARM64 and x86-64. Static checks confirmed the application ID, VoiceMate label, microphone/internet permissions, packaged Flutter code/assets, non-debuggable release flag and the registered release certificate. Physical-device installation and speech/training checks subsequently passed as described below; native Google sign-in remains pending.
+
+
+## Physical Android checks
+
+On the signed Android app, the verified test account signed in, actual spoken input appeared in History, a training session was saved, and a correction was taught through the UI. Firebase and the native screens agreed on one completed session, one learned correction, one word added, a one-day streak and four saved translation segments. Cloud refreshed the record counts and notifications could be marked read without restarting the app.
+
+The phone test exposed a completion-message bug: training progress (0.3%) was labeled as accuracy. The notification now uses the completed session's estimated speech-clarity score and explicitly labels it as estimated clarity. Training progress, recognition similarity and clarity are separate metrics. These checks demonstrate application behavior, not clinical speech-assessment accuracy. Native Google sign-in is still untested.
