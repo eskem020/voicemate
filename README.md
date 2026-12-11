@@ -2,7 +2,7 @@
 
 VOICEMATE: A WEB-BASED USER-TRAINED SPEECH-TO-TEXT TRANSLATOR FOR CLEFT PALATE SPEECH
 
-IT 415 ? Application Development and Emerging Technologies
+IT 415 - Application Development and Emerging Technologies
 Davao del Norte State College, Institute of Computing
 
 ## Live websites
@@ -16,8 +16,9 @@ Both are deployed in Acido's Vercel team (`eskem`) and connected to this reposit
 
 - `apps/user`: Flutter user application, including speech recognition, user-trained corrections, training and progress screens.
 - `apps/admin`: Flutter administrator dashboard for user records, feedback and badges.
+- `apps/showcase`: responsive static product showcase, screenshots, walkthrough and download links.
 
-This repository contains Acido?s separate IT415 copy. Both web clients use Firebase project `voicemate-c74ef`. The original capstone project and hosting remain separate.
+This repository contains Acido's separate IT415 copy. Both web clients use Firebase project `voicemate-c74ef`. The original capstone project and hosting remain separate.
 
 ## Run locally
 
@@ -134,3 +135,10 @@ The live IT415 user app accepted an actual demo registration using a plus-addres
 A real correction save (`watre` to `water`) changed the unread badge from zero to one while Translate remained open, without reload or navigation. Read all then cleared the unread count, and the Words filter displayed both learned-word events. The latest test account has four speech segments and two learned corrections; screenshots from earlier physical-device tests reflect their state at capture time.
 
 Version 1.0.1+2 shares email validation between sign-up and recovery and accepts valid plus aliases. Both targeted validation regression tests passed. The signed universal Android APK was rebuilt, its release signature and package/assets checked, and version 1.0.1 installed on the Infinix test phone. The full native microphone/training and Google sign-in workflow tests were performed on version 1.0.0.
+
+
+## Product showcase
+
+The showcase is a static HTML/CSS/JavaScript site in `apps/showcase/public`, using local VoiceMate branding, fonts and real web/Android/admin screenshots. It includes a keyboard-accessible feature tour and screenshot viewer, chapter navigation for the English walkthrough, requirements, installation steps, team information and support links.
+
+For a local preview with the same download redirects, run `python apps/showcase/serve.py --port 8000`. Vercel uses `apps/showcase` as the project root and `public` as its output, with no package installation or application build required. Download and video routes redirect to the public `it415-v1.0.1` GitHub release assets. No evaluator passwords, migration exports or signing keys are included.

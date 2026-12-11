@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /download/
+Sitemap: https://voicemate-showcase-it415.vercel.app/sitemap.xml

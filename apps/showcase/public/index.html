@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2b4e">
+  <title>VoiceMate | Your words, at your pace</title>
+  <meta name="description" content="Meet VoiceMate, a user-trained speech-to-text companion for cleft palate speech. Explore the web and Android apps, watch the walkthrough, and download the APK and user manual.">
+  <link rel="canonical" href="https://voicemate-showcase-it415.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoiceMate">
+  <meta property="og:title" content="VoiceMate — Your words, at your pace">
+  <meta property="og:description" content="Speech to text. Corrections you teach. Practice you can follow. Available on the web and Android.">
+  <meta property="og:url" content="https://voicemate-showcase-it415.vercel.app/">
+  <meta property="og:image" content="https://voicemate-showcase-it415.vercel.app/assets/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/DMSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/chapters.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="VoiceMate home"><img src="/assets/logo.png" width="46" height="46" alt=""><span>VoiceMate</span></a>
+      <button class="menu-toggle" aria-controls="nav-links" aria-expanded="false"><span>Menu</span><span aria-hidden="true">☰</span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#demo">Demo</a><a href="#team">Team</a>
+        <a class="button small" href="#download">Get the app <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> SPEECH SUPPORT, MADE PERSONAL</p>
+        <h1 id="hero-title">Your words.<br>Your voice.<br><span>At your pace.</span></h1>
+        <p class="lead">A speech-to-text companion for cleft palate speech. Teach the words recognition gets wrong, practice a little, and keep your progress together.</p>
+        <div class="actions"><a class="button" href="https://voicemate-it415.vercel.app/" target="_blank" rel="noopener">Open user web app <span aria-hidden="true">↗</span></a><a class="button secondary" href="#download">Download for Android <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-note"><span>Web + Android</span><i aria-hidden="true"></i><span>v1.0.1 available</span><i aria-hidden="true"></i><a href="#demo">See it in action</a></p>
+      </div>
+      <div class="hero-visual" aria-label="Actual VoiceMate web and Android previews">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="browser-preview"><div class="browser-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>VoiceMate · Web workspace</span></div><img src="/assets/screens/web-training.webp" width="1440" height="960" alt="VoiceMate web training workspace with session summaries and microphone controls" fetchpriority="high"></div>
+        <div class="phone-preview"><div class="phone-speaker" aria-hidden="true"></div><img src="/assets/screens/android-training.webp" width="650" height="1357" alt="Actual Android training result showing recognized text and a learned correction"></div>
+        <div class="visual-caption"><span class="tiny-check" aria-hidden="true">✓</span> Actual app captures, across both platforms</div>
+      </div>
+    </section>
+
+    <div class="platform-strip"><div class="shell"><span>ONE CONNECTED WORKFLOW</span><p>Capture speech <b aria-hidden="true">→</b> Teach corrections <b aria-hidden="true">→</b> Keep practicing</p><a href="#features">Explore the workflow <span aria-hidden="true">↓</span></a></div></div>
+
+    <section class="section shell about-grid" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow">A LITTLE CONTEXT</p><h2 id="about-title">Communication is personal.<br>Practice can be, too.</h2></div>
+      <div class="about-copy"><p>Speech recognition can miss the words someone intends to say. VoiceMate brings recognized text, user-taught word corrections, and practice activities into one place.</p><p>Built with people with cleft palate speech in mind, it helps users review what was heard, teach a recurring correction, and return to their saved history. A separate administrator workspace supports account and activity management.</p><p class="project-title">VOICEMATE: A Web-Based User-Trained Speech-to-Text Translator for Cleft Palate Speech</p></div>
+    </section>
+
+    <section class="section feature-section" id="features" aria-labelledby="features-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">FROM A WORD TO A ROUTINE</p><h2 id="features-title">A workflow you can make your own.</h2></div><p>Choose a step to explore the actual interface.</p></div>
+        <div class="workflow-tabs" role="tablist" aria-label="Explore a VoiceMate workflow">
+          <button id="tab-capture" role="tab" aria-selected="true" aria-controls="workflow-panel" data-tour="capture"><b>01</b> Capture</button>
+          <button id="tab-teach" role="tab" aria-selected="false" aria-controls="workflow-panel" tabindex="-1" data-tour="teach"><b>02</b> Teach</button>
+          <button id="tab-practice" role="tab" aria-selected="false" aria-controls="workflow-panel" tabindex="-1" data-tour="practice"><b>03</b> Practice</button>
+          <button id="tab-track" role="tab" aria-selected="false" aria-controls="workflow-panel" tabindex="-1" data-tour="track"><b>04</b> Track</button>
+        </div>
+        <div class="workflow-panel" id="workflow-panel" role="tabpanel" aria-labelledby="tab-capture">
+          <div class="workflow-copy"><span class="section-number" id="tour-number">01 / CAPTURE</span><h3 id="tour-title">Start with what you want to say.</h3><p id="tour-copy">Use the microphone to turn recognized speech into text, then review your saved captures in History. Start with a short phrase and take your time.</p><a class="text-link" href="https://voicemate-it415.vercel.app/" target="_blank" rel="noopener">Explore the web app <span aria-hidden="true">↗</span></a><span class="capture-label">Actual VoiceMate interface</span></div>
+          <div class="tour-image"><img id="tour-image" src="/assets/screens/web-history.webp" width="1440" height="960" alt="Saved speech captures in the VoiceMate History page" loading="lazy"></div>
+        </div>
+        <div class="feature-grid">
+          <article><span class="feature-icon" aria-hidden="true">↻</span><h3>Saved and in sync</h3><p>Keep translation history and learned corrections tied to your signed-in account. Check record totals and session information in Cloud.</p></article>
+          <article><span class="feature-icon" aria-hidden="true">◉</span><h3>Relevant notifications</h3><p>See word, training and account activity alerts. Filter the list and mark items read as the unread count updates.</p></article>
+          <article><span class="feature-icon" aria-hidden="true">✓</span><h3>Verified account access</h3><p>Verify a new email account before entering account features. Email recovery and Google sign-in provide familiar ways to access the app.</p></article>
+          <article><span class="feature-icon" aria-hidden="true">▦</span><h3>An administrator view</h3><p>Review users, ratings, rankings, badge settings, analytics and read-only activity logs in a separate management workspace.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="screenshots" aria-labelledby="screens-title">
+      <div class="section-heading"><div><p class="eyebrow">LOOK AROUND</p><h2 id="screens-title">The real app, from every side.</h2></div><p>Pick a platform. Select a capture to take a closer look.</p></div>
+      <div class="gallery-filters" role="group" aria-label="Screenshot platform"><button aria-pressed="true" data-platform-filter="android">Android app</button><button aria-pressed="false" data-platform-filter="web">Web application</button><button aria-pressed="false" data-platform-filter="admin">Administrator</button></div>
+      <p class="sr-only" id="gallery-status" aria-live="polite">Android screenshots</p>
+      <div class="gallery" id="gallery">
+        <!-- Actual screenshot cards are generated with the release assets. -->
+      </div>
+      <noscript><p>View actual captures: <a href="/assets/screens/android-training.webp">Android training</a>, <a href="/assets/screens/web-training.webp">web training</a>, <a href="/assets/screens/admin-analytics.webp">administrator analytics</a>.</p></noscript>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="shell">
+      <div class="section-heading"><div><p class="eyebrow">SEE THE WHOLE WORKFLOW</p><h2 id="demo-title">A guided look at VoiceMate.</h2></div><p>7:27 · English narration · Captions included</p></div>
+      <div class="video-frame"><video id="demo-video" controls playsinline preload="none" poster="/assets/demo-poster.webp" aria-label="VoiceMate complete system walkthrough"><source src="/media/demo.mp4" type="video/mp4"><track kind="captions" src="/assets/demo-captions.vtt" srclang="en" label="English"><p>Your browser does not support embedded video. <a href="/media/demo.mp4">Download the MP4 walkthrough</a>.</p></video></div>
+      <div class="chapter-row" aria-label="Video chapters" id="chapters"></div>
+      <div class="demo-bottom"><p id="video-status" aria-live="polite">Actual web workflows, Android training, received emails and administrator tools.</p><a href="/media/demo.mp4" class="text-link">Download video <span aria-hidden="true">↓</span></a></div>
+    </div></section>
+
+    <section class="section shell" id="download" aria-labelledby="download-title">
+      <div class="section-heading"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2 id="download-title">Choose where to begin.</h2></div><p>Your web account works with the Android app, too.</p></div>
+      <div class="download-grid">
+        <article class="download-card android-card"><span class="platform-label">ANDROID APPLICATION</span><div class="version-badge">v1.0.1</div><h3>A little practice,<br>wherever you are.</h3><p>Install the signed VoiceMate APK on an Android 7.0 or later device.</p><a class="button" href="/download/android">Download APK <span aria-hidden="true">↓</span></a><p class="file-note">59.5 MB download · Universal release APK</p><ol class="install-steps"><li><b>Download</b><span>Save the APK to your Android phone.</span></li><li><b>Install</b><span>Open the file and follow Android's installation prompts. Allow this download source if your phone asks.</span></li><li><b>Sign in</b><span>Open VoiceMate, sign in or register, and verify a new email account.</span></li><li><b>Try a phrase</b><span>Allow microphone access when you start speech input.</span></li></ol></article>
+        <div class="download-side"><article class="download-card web-card"><span class="platform-label">WEB APPLICATION</span><h3>Open a tab. Start there.</h3><p>Access your account from a computer or phone browser, with no APK installation needed.</p><a class="button secondary" href="https://voicemate-it415.vercel.app/" target="_blank" rel="noopener">Open user web app <span aria-hidden="true">↗</span></a><a class="admin-link" href="https://voicemate-admin-it415.vercel.app/" target="_blank" rel="noopener">Administrator sign-in <span aria-hidden="true">↗</span></a></article><article class="manual-card"><span class="document-icon" aria-hidden="true">↗</span><div><h3>Keep the guide close.</h3><p>The illustrated user manual covers installation, account access, user workflows and administrator tools.</p><a class="text-link" href="/download/manual">Download user manual · PDF <span aria-hidden="true">↓</span></a></div></article></div>
+      </div>
+      <div class="requirements" id="requirements"><h3>Before you start</h3><dl><div><dt>Android</dt><dd>Android 7.0+ with an available speech-recognition service.</dd></div><div><dt>Web</dt><dd>A current browser; the web workflow was tested in Chrome.</dd></div><div><dt>Microphone</dt><dd>A working microphone and permission to use it. A quiet space helps.</dd></div><div><dt>Connection & storage</dt><dd>Internet for account access and cloud records. Allow free space beyond the 59.5 MB installer for installation and app data.</dd></div></dl></div>
+    </section>
+
+    <section class="section help-section"><div class="shell help-grid"><div><p class="eyebrow">A FEW HELPFUL ANSWERS</p><h2>Get comfortable <br>before you begin.</h2><a class="text-link" href="https://github.com/eskem020/voicemate/issues" target="_blank" rel="noopener">Project support on GitHub <span aria-hidden="true">↗</span></a></div><div class="faq">
+      <details><summary>Where do regular users and administrators sign in?</summary><p>Regular users use the VoiceMate web app or Android app. Administrators use the separate administrator website with their assigned administrator account. Use the labeled links in the download section.</p></details>
+      <details><summary>What should I do if a word is misheard?</summary><p>Review the recognized text and teach a recurring correction using the plus control in Translate. Enter the heard word and intended replacement, save it, and review Learned Corrections.</p></details>
+      <details><summary>What do the practice numbers mean?</summary><p>Progress tracks practice activity. Clarity and match are estimated feedback from the app, and estimated time is a session-based practice estimate. Recognition and practice feedback depend on your device, speech service and recording conditions.</p></details>
+      <details><summary>Where is the verification or reset email?</summary><p>Check the inbox and Spam folder for the address you entered. Open the latest VoiceMate message. Return to the app after verifying, or sign in with the new password after a reset. The manual includes actual email examples.</p></details>
+      <details><summary>Why isn't the microphone starting?</summary><p>Check the browser or Android microphone permission and the selected microphone. Make sure a speech-recognition service is available and the internet connection is working. Start with a short phrase and try again in a quiet location.</p></details>
+    </div></div></section>
+
+    <section class="section shell team-section" id="team" aria-labelledby="team-title"><div><p class="eyebrow">BEHIND THE IT415 PROJECT</p><h2 id="team-title">Built with a purpose.</h2><p class="team-intro">An academic project at Davao del Norte State College, Institute of Computing.</p><p class="course">IT 415 — Application Development and Emerging Technologies</p></div><article class="team-card"><div class="avatar" aria-hidden="true">EA</div><div><h3>Elishama Jasper Acido</h3><p class="team-role">IT415 project developer & maintainer</p><p>Application adaptation, integration, deployment and project documentation.</p><a class="text-link" href="https://github.com/eskem020/voicemate" target="_blank" rel="noopener">Explore the source code <span aria-hidden="true">↗</span></a></div></article></section>
+  </main>
+
+  <footer><div class="shell footer-top"><a class="brand" href="#top"><img src="/assets/logo.png" width="43" height="43" alt=""><span>VoiceMate</span></a><p>Your words, at your pace.</p><div><a href="#download">Get the app</a><a href="/download/manual">User manual</a><a href="https://github.com/eskem020/voicemate" target="_blank" rel="noopener">GitHub ↗</a></div></div><div class="shell footer-bottom"><span>© 2026 VoiceMate · IT415 academic project</span><span>Davao del Norte State College · Institute of Computing</span><a href="#top">Back to top ↑</a></div></footer>
+
+  <dialog id="screenshot-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><div><span id="dialog-platform" class="eyebrow"></span><h2 id="dialog-title">Application screenshot</h2></div><button class="icon-button" id="close-dialog" aria-label="Close screenshot">×</button></div><div class="dialog-image"><img id="dialog-image" src="/assets/screens/android-training.webp" alt=""></div><div class="dialog-footer"><button id="previous-shot" class="button secondary small" aria-label="Previous screenshot">← Previous</button><p id="dialog-caption"></p><button id="next-shot" class="button secondary small" aria-label="Next screenshot">Next →</button></div></dialog>
+</body>
+</html>

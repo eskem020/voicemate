@@ -1,0 +1,333 @@
+WEBVTT
+
+1
+00:00:00.550 --> 00:00:06.864
+Welcome to VoiceMate, a web-based, user-trained speech-to-text translator for cleft palate speech.
+
+2
+00:00:06.814 --> 00:00:18.434
+This presentation introduces the user and administrator workflows in Elishama Jasper Acido's separate I T four fifteen deployment, including actual Android training and live administrator recordings.
+
+3
+00:00:20.000 --> 00:00:25.013
+Create Account registers a regular user and sends a verification email.
+
+4
+00:00:24.963 --> 00:00:29.874
+The verification gate blocks account features until that address is verified.
+
+5
+00:00:29.874 --> 00:00:34.504
+The actual Gmail message is shown here, with its action link hidden.
+
+6
+00:00:34.504 --> 00:00:38.624
+The account owner opened the link and completed verification.
+
+7
+00:00:38.624 --> 00:00:42.425
+The same demo account then signed in and reached Translate.
+
+8
+00:00:42.425 --> 00:00:45.295
+Google sign-in is also available.
+
+9
+00:00:48.100 --> 00:00:52.361
+Forgot Password sends a reset link to the registered address.
+
+10
+00:00:52.311 --> 00:00:58.267
+This is the actual received Gmail message, including the VoiceMate subject and team signature.
+
+11
+00:00:58.267 --> 00:01:00.678
+Its action link is hidden.
+
+12
+00:01:00.678 --> 00:01:04.581
+The owner followed the link and chose a new password privately.
+
+13
+00:01:04.581 --> 00:01:09.033
+That updated password passed Firebase and the actual web sign-in.
+
+14
+00:01:10.600 --> 00:01:14.771
+Translate provides Start and Stop controls for speech input.
+
+15
+00:01:14.721 --> 00:01:19.390
+Allow microphone permission and speak a short phrase in a quiet location.
+
+16
+00:01:19.390 --> 00:01:23.803
+Recognition depends on the available speech service and connection.
+
+17
+00:01:23.803 --> 00:01:29.632
+Actual phone speech produced four saved transcript segments, which can be reviewed in History.
+
+18
+00:01:31.200 --> 00:01:35.754
+Here, a second learned correction is saved: watre becomes water.
+
+19
+00:01:35.704 --> 00:01:38.969
+Watch the notification badge after Save.
+
+20
+00:01:38.969 --> 00:01:44.288
+It changes from no unread items to one, without refreshing or leaving Translate.
+
+21
+00:01:44.288 --> 00:01:47.834
+The earlier day-to-morning correction remains stored.
+
+22
+00:01:47.834 --> 00:01:52.872
+These are actual account transactions rather than backfilled presentation records.
+
+23
+00:01:54.440 --> 00:01:58.127
+This is an actual recording from the Android phone.
+
+24
+00:01:58.077 --> 00:02:01.712
+The microphone becomes active while the user speaks.
+
+25
+00:02:01.712 --> 00:02:06.891
+After processing, the screen displays the recognized phrase and corrected output.
+
+26
+00:02:06.891 --> 00:02:10.054
+The learned replacement changes day to morning.
+
+27
+00:02:10.054 --> 00:02:15.436
+This session displays ninety percent estimated clarity and eighty-one percent match.
+
+28
+00:02:17.010 --> 00:02:22.929
+Progress, clarity, similarity, and estimated practice time describe different things.
+
+29
+00:02:22.879 --> 00:02:27.764
+The profile labels its session-based practice estimate as estimated time.
+
+30
+00:02:27.764 --> 00:02:31.221
+Training feedback is not a clinical assessment.
+
+31
+00:02:31.221 --> 00:02:38.593
+Use it to review the application's response, and continue practicing rather than treating one score as a medical conclusion.
+
+32
+00:02:40.150 --> 00:02:43.939
+History lists speech captures for the signed-in account.
+
+33
+00:02:43.889 --> 00:02:47.792
+The four entries here came from actual microphone testing.
+
+34
+00:02:47.792 --> 00:02:50.623
+Search helps locate a transcript.
+
+35
+00:02:50.623 --> 00:02:58.506
+Individual deletion and Clear All are available when records should be removed; neither action is needed simply to review earlier speech.
+
+36
+00:03:00.080 --> 00:03:05.336
+Cloud displays synchronization status, record totals, and connected sessions.
+
+37
+00:03:05.286 --> 00:03:10.923
+After the newly saved word correction, the account shows four translations and two corrections.
+
+38
+00:03:10.923 --> 00:03:14.099
+The web and Android sessions appear here.
+
+39
+00:03:14.099 --> 00:03:19.610
+Wait for the sync result before retrying a save, and keep internet access available.
+
+40
+00:03:21.180 --> 00:03:27.609
+Progress combines the activity streak, corrections, words added, sentences, and badge tasks.
+
+41
+00:03:27.559 --> 00:03:34.307
+In this later web recording, the account shows two corrections, two added words, and a two-day displayed streak.
+
+42
+00:03:34.307 --> 00:03:39.256
+It remains at Level zero because the badge requirements are not yet complete.
+
+43
+00:03:40.820 --> 00:03:45.604
+This notification recording begins with one unread word-added event.
+
+44
+00:03:45.554 --> 00:03:49.763
+Read all removes the unread count without reloading the page.
+
+45
+00:03:49.763 --> 00:03:54.049
+The Words filter then shows the saved water and morning corrections.
+
+46
+00:03:54.049 --> 00:04:02.518
+Together with the preceding save, this demonstrates notification delivery, the automatic badge update, reading, and category filtering.
+
+47
+00:04:04.080 --> 00:04:08.073
+Rate Us provides star selection and an optional comment.
+
+48
+00:04:08.023 --> 00:04:13.584
+Profile shows account details, training summaries, editing, and session controls.
+
+49
+00:04:13.584 --> 00:04:17.500
+The edit form can be inspected without saving changes.
+
+50
+00:04:17.500 --> 00:04:22.538
+Logout ends the session, while permanent account deletion is a separate action.
+
+51
+00:04:22.538 --> 00:04:25.791
+No account was deleted for this walkthrough.
+
+52
+00:04:27.370 --> 00:04:31.746
+Administrators use a separate website and dedicated account.
+
+53
+00:04:31.696 --> 00:04:37.563
+The live dashboard summarizes users, active streaks, ratings, and recent activity.
+
+54
+00:04:37.563 --> 00:04:40.879
+The sidebar opens each management module.
+
+55
+00:04:40.879 --> 00:04:47.002
+These figures reflect the records currently stored in the separate I T four fifteen Firebase project.
+
+56
+00:04:48.570 --> 00:04:52.333
+Manage Users supports searching by name or email.
+
+57
+00:04:52.283 --> 00:04:57.296
+Here, the administrator finds the designated test profile and opens View.
+
+58
+00:04:57.296 --> 00:05:02.334
+The dialog shows level, badge, streak, rating, and activity dates.
+
+59
+00:05:02.334 --> 00:05:04.834
+Close returns to the list.
+
+60
+00:05:04.834 --> 00:05:08.929
+Viewing a profile does not require deleting or changing it.
+
+61
+00:05:10.490 --> 00:05:14.840
+Leaderboard provides separate tabs for level and training streak.
+
+62
+00:05:14.790 --> 00:05:18.604
+Switching the tab changes the comparison and ranking.
+
+63
+00:05:18.604 --> 00:05:25.020
+This live recording shows both views using stored account data, rather than a hardcoded presentation list.
+
+64
+00:05:26.580 --> 00:05:30.075
+Badge management lists the configured tiers.
+
+65
+00:05:30.025 --> 00:05:35.982
+New Badge opens a form for the name, minimum level, appearance, and five automatic tasks.
+
+66
+00:05:35.982 --> 00:05:41.033
+Tasks can involve streaks, new words, training sessions, or drill scores.
+
+67
+00:05:41.033 --> 00:05:45.931
+This walkthrough inspects the form and cancels it without creating another badge.
+
+68
+00:05:47.490 --> 00:05:51.993
+Feedback and Ratings shows submitted reviews and their distribution.
+
+69
+00:05:51.943 --> 00:05:56.650
+The administrator can choose All or a rating category to narrow the list.
+
+70
+00:05:56.650 --> 00:06:01.739
+The live filter changes the visible results without submitting a new user review.
+
+71
+00:06:03.310 --> 00:06:09.433
+Analytics summarizes average level, streak, engagement, rating, and badge distribution.
+
+72
+00:06:09.383 --> 00:06:12.674
+Read these values alongside the dashboard.
+
+73
+00:06:12.674 --> 00:06:20.837
+They describe stored application activity and engagement, rather than independently validated speech-recognition or clinical outcomes.
+
+74
+00:06:22.400 --> 00:06:30.334
+Activity Logs records account and system actions with the user, role, module, description, Manila time, and status.
+
+75
+00:06:30.284 --> 00:06:34.455
+Searching for training returns the actual phone test events.
+
+76
+00:06:34.455 --> 00:06:40.182
+Opening a row reveals event details and a linked notification identifier when present.
+
+77
+00:06:40.182 --> 00:06:44.391
+Records are read-only, and earlier actions are not backfilled.
+
+78
+00:06:45.950 --> 00:06:51.525
+The administrator notification drawer shows relevant events such as account registration.
+
+79
+00:06:51.475 --> 00:06:56.245
+All and Unread filter the list, and Mark all read updates read status.
+
+80
+00:06:56.245 --> 00:07:01.168
+The notification count is connected to stored events rather than a static label.
+
+81
+00:07:02.730 --> 00:07:09.873
+VoiceMate combines speech input, learned corrections, practice history, and progress with an administrator workspace.
+
+82
+00:07:09.823 --> 00:07:19.811
+This walkthrough includes genuine registration, received verification and reset emails, confirmed access, live notification updates, and physical-device training.
+
+83
+00:07:19.811 --> 00:07:25.550
+Use the accompanying user manual and signed Android application to explore the system.
