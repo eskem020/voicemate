@@ -55,7 +55,7 @@ Run `flutter test` from each application folder. The current suite has six user 
 
 Separate live Firebase REST checks passed 25 checks for user/admin password sign-in, owner/admin record access, correction and notification persistence, translation/training records, feedback and temporary-record cleanup. These checks do not measure speech recognition accuracy.
 
-The live user website was checked in Chrome with a designated test account. Translation, training, history, cloud, notifications, progress and rating pages rendered. A correction was saved through the UI and remained visible after a page reload; sign-in also persisted. Live microphone recognition, a recorded training session and administrator dashboard browser checks remain pending. Claude cloud correction and Azure pronunciation assessment are not configured; local learned corrections are tested separately.
+The live user website was checked in Chrome with a designated test account. Translation, training, history, cloud, notifications, progress and rating pages rendered. A correction was saved through the UI and remained visible after a page reload; sign-in also persisted. Actual microphone input and training were verified on Android. The live administrator website was also inspected in Chrome: all seven management modules rendered, user search and profile details worked, ranking tabs switched, and audit search/module filters returned the saved phone events. The badge form and notifications drawer were inspected without submitting a badge or deleting records. Claude cloud correction and Azure pronunciation assessment are not configured; local learned corrections are tested separately.
 
 ## Registration email verification
 
