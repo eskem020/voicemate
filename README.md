@@ -68,3 +68,16 @@ The action link uses Firebase Authentication's hosted handler and returns to the
 The Firebase configuration API currently rejects verification-template changes with `EMAIL_TEMPLATE_UPDATE_NOT_ALLOWED`. The standard Firebase verification-email template remains in use; a custom logo/HTML email is not claimed as complete. The application verification screen uses VoiceMate branding.
 
 Verification regression tests cover unverified access blocking, one initial send, persisted resend cooldown, refusal to unlock before confirmation, retry after a failed send, verified completion and narrow-screen sign-out. These extend the user suite to twelve passing tests.
+
+
+## Activity logs (11 December 2026)
+
+The administrator sidebar includes **Activity Logs**. Events show the actor, role, module, action, status and server time in Manila. Search uses case-insensitive word/phrase prefixes of 2?48 characters; combine it with module, role and status filters. Results update live and paginate in groups of 50. Open a row for details. Earlier activity is not backfilled.
+
+User hooks cover registration/sign-in/sign-out, verification requests/confirmation, translation saves and history deletion, learned corrections/reset, training notifications, profile changes, account-deletion requests, feedback, progress events and cloud synchronization. Admin hooks cover sign-in, badge changes and user-data deletion. Account-deletion requests are logged before deleting the identity; they do not assert that deletion completed. Signed-out failed logins are not recorded as authenticated user events.
+
+Deploy both the shared `firestore.rules` and `firestore.indexes.json`. Only the designated administrator can read `activity_logs`. Rules validate the authenticated actor, role, action/module and server timestamp; all application updates/deletes of existing logs are denied, including admin requests. Relevant notifications share an atomic batch and event ID with their log. Admin badge changes, audit events and notifications also commit atomically.
+
+This is application instrumentation, not an independent server trigger or blockchain. Most user actions and bulk user-data deletion record the event after the business operation; network loss between them can leave an event missing. Privileged Firebase/IAM operations and older clients bypass these hooks. Rules prevent app-level editing but do not remove project owners' administrative powers. Logs contain action labels and record IDs rather than copies of speech, passwords or feedback content.
+
+Audit search and responsive admin-screen tests supplement the existing verification tests. Live Firebase checks exercise actor/role/timestamp forgery, admin-only reads, append-only writes, notification linking and every search/filter combination. The Firebase verification email was received and its link successfully verified an actual test mailbox; the standard email-template branding limitation above remains.

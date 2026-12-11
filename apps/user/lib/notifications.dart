@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -39,9 +40,16 @@ class NotificationHelper {
     required String title,
     required String body,
     required String type,
+    String? auditAction,
   }) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
+    if (auditAction != null) {
+      await AuditService.record(action: auditAction,
+        status: auditAction == 'training_failed' ? 'failure' : 'success',
+        notification: {'title': title, 'body': body, 'type': type});
+      return;
+    }
     await FirebaseFirestore.instance
         .collection('users')
         .doc(user.uid)
@@ -57,11 +65,13 @@ class NotificationHelper {
 
   // ── Training ──────────────────────────────────────────────────────────────
   static Future<void> trainingStarted() => send(
+    auditAction: 'training_started',
     title: 'Voice Training Started',
     body:  'VoiceMate is now learning your voice. This may take a few moments.',
     type:  'training',
   );
   static Future<void> trainingCompleted({double? accuracy}) => send(
+    auditAction: 'training_completed',
     title: 'Training Complete ✅',
     body:  accuracy != null
         ? 'Your voice model improved to ${accuracy.toStringAsFixed(1)}% accuracy.'
@@ -69,6 +79,7 @@ class NotificationHelper {
     type:  'training',
   );
   static Future<void> trainingFailed() => send(
+    auditAction: 'training_failed',
     title: 'Training Failed',
     body:  'Voice training encountered an issue. Please try again.',
     type:  'training',
@@ -76,16 +87,19 @@ class NotificationHelper {
 
   // ── Words ─────────────────────────────────────────────────────────────────
   static Future<void> wordDeleted(String word) => send(
+    auditAction: 'correction_deleted',
     title: 'Word Removed',
     body:  '"$word" has been deleted from your corrected words list.',
     type:  'word_deleted',
   );
   static Future<void> wordAdded(String word) => send(
+    auditAction: 'correction_saved',
     title: 'Word Added',
     body:  '"$word" was added to your corrected words list.',
     type:  'word_added',
   );
   static Future<void> wordUpdated(String oldWord, String newWord) => send(
+    auditAction: 'correction_saved',
     title: 'Word Updated',
     body:  '"$oldWord" has been updated to "$newWord".',
     type:  'word_added',
@@ -105,16 +119,19 @@ class NotificationHelper {
 
   // ── Gamification ──────────────────────────────────────────────────────────
   static Future<void> badgeEarned({required String badge}) => send(
+    auditAction: 'badge_earned',
     title: 'Badge Unlocked 🏅',
     body:  'You earned the "$badge" badge. Keep it up!',
     type:  'badge',
   );
   static Future<void> levelUp({required int level}) => send(
+    auditAction: 'level_updated',
     title: 'Level Up! 🎉',
     body:  'Congratulations! You reached Level $level.',
     type:  'level_up',
   );
   static Future<void> streakMilestone({required int days}) => send(
+    auditAction: 'streak_updated',
     title: '$days-Day Streak 🔥',
     body:  'Amazing! You\'ve trained for $days days in a row.',
     type:  'streak',
@@ -125,6 +142,7 @@ class NotificationHelper {
     type:  'streak',
   );
   static Future<void> challengeCompleted({required String challenge}) => send(
+    auditAction: 'challenge_completed',
     title: 'Challenge Complete 🏆',
     body:  'You completed the "$challenge" challenge!',
     type:  'challenge',

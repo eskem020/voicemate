@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
@@ -450,6 +451,7 @@ class NlpService {
         'correctionCount': 0,
       }
     }, SetOptions(merge: true));
+    await AuditService.tryRecord(action: 'corrections_reset');
   }
 
   // ─────────────────────────────────────────────────────────────────────────

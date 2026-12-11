@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -73,21 +74,27 @@ class FirebaseEmailVerificationActions implements EmailVerificationActions {
     await user.sendEmailVerification(ActionCodeSettings(url: returnUrl));
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_sentKey, DateTime.now().millisecondsSinceEpoch);
+    await AuditService.tryRecord(action: 'email_verification_sent');
   }
 
   @override
   Future<bool> refresh() async {
     final uid = _user.uid;
+    final wasVerified = _user.emailVerified;
     await _user.reload();
     final fresh = auth.currentUser;
     if (fresh == null || fresh.uid != uid || !fresh.emailVerified) return false;
     // Firestore must see the new email_verified claim, not the pre-verification token.
     await fresh.getIdToken(true);
+    if (!wasVerified) await AuditService.tryRecord(action: 'email_verified');
     return true;
   }
 
   @override
-  Future<void> signOut() => auth.signOut();
+  Future<void> signOut() async {
+    await AuditService.tryRecord(action: 'logout', status: 'info');
+    await auth.signOut();
+  }
 }
 
 class EmailVerificationScreen extends StatefulWidget {

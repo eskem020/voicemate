@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui';
@@ -662,6 +663,7 @@ class _HistoryScreenState extends State<HistoryScreen>
           .collection('translations')
           .doc(doc.id)
           .delete();
+      await AuditService.tryRecord(action: 'translation_deleted', recordId: doc.id);
       if (mounted) _showRedSnack('Entry deleted');
     }
   }
@@ -688,6 +690,7 @@ class _HistoryScreenState extends State<HistoryScreen>
         await batch.commit();
       }
 
+      await AuditService.tryRecord(action: 'history_cleared');
       if (mounted) _showRedSnack('History cleared');
     }
   }
@@ -2452,12 +2455,13 @@ class _RateUsScreenState extends State<RateUsScreen> {
     if (_rating == 0 && text.isEmpty) return;
     setState(() => _isSendingFB = true);
     try {
-      await FirebaseFirestore.instance.collection('feedback').add({
+      final feedback = await FirebaseFirestore.instance.collection('feedback').add({
         'userId':    uid,
         'rating':    _rating,
         'message':   text,
         'createdAt': FieldValue.serverTimestamp(),
       });
+      await AuditService.tryRecord(action: 'feedback_submitted', recordId: feedback.id);
       setState(() {
         _feedbackSent = true;
         _isSendingFB  = false;

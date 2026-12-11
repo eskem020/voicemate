@@ -42,6 +42,7 @@ int _getStreak(Map<String, dynamic> data) =>
 // NOTIFICATION MODEL
 // ─────────────────────────────────────────────
 enum NotifType {
+  activity,
   newUser,
   badgeEarned,
   accountDeleted,
@@ -119,6 +120,7 @@ class AdminNotification {
 
   Color get color {
     switch (type) {
+      case NotifType.activity:         return _kAccent;
       case NotifType.newUser:          return _kAccent;
       case NotifType.badgeEarned:      return _kAmber;
       case NotifType.accountDeleted:   return _kRose;
@@ -132,6 +134,7 @@ class AdminNotification {
 
   IconData get icon {
     switch (type) {
+      case NotifType.activity:         return Icons.history_rounded;
       case NotifType.newUser:          return Icons.person_add_rounded;
       case NotifType.badgeEarned:      return Icons.workspace_premium_rounded;
       case NotifType.accountDeleted:   return Icons.person_remove_rounded;

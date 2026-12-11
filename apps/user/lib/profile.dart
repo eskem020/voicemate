@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -233,8 +234,10 @@ class _ProfileScreenState extends State<ProfileScreen>
         .set({'name': safeName, 'email': email, 'updatedAt': FieldValue.serverTimestamp()},
             SetOptions(merge: true));
     await user.updateDisplayName(safeName);
+    await AuditService.tryRecord(action: 'profile_updated');
     if (email != user.email && email.isNotEmpty) {
       await user.verifyBeforeUpdateEmail(email);
+      await AuditService.tryRecord(action: 'email_change_requested', status: 'info');
     }
     if (!mounted) return;
     setState(() { _name = safeName; _email = email; });
@@ -266,6 +269,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Future<void> _logout() async {
     Navigator.of(context).pop(); // close dialog
+    await AuditService.tryRecord(action: 'logout', status: 'info');
     await FirebaseAuth.instance.signOut();
     if (!mounted) return;
     _goToLogin();
@@ -305,6 +309,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     if (user == null) return;
     Navigator.of(context).pop(); // close dialog
     try {
+      await AuditService.tryRecord(action: 'account_deletion_requested', status: 'info');
       await FirebaseFirestore.instance.collection('users').doc(user.uid).delete();
       await user.delete();
       if (!mounted) return;

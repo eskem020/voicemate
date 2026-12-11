@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode, debugPrint;
 import 'package:firebase_auth/firebase_auth.dart';
@@ -195,6 +196,7 @@ class _PremiumScreenState extends State<PremiumScreen>
             .timeout(_authTimeout);
       }
       authSucceeded = true;
+      await AuditService.tryRecord(action: isLoginMode ? 'login' : 'registration');
     } on FirebaseAuthException catch (e) {
       final msgs = {
         'user-not-found': "No account found for this email",
@@ -315,6 +317,7 @@ class _PremiumScreenState extends State<PremiumScreen>
       provider.addScope('email');
       provider.addScope('profile');
       final UserCredential userCredential = await _auth.signInWithPopup(provider);
+      await AuditService.tryRecord(action: userCredential.additionalUserInfo?.isNewUser == true ? 'registration' : 'login');
       if (mounted) {
         final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
         final displayName = userCredential.user?.displayName ?? 'there';
@@ -353,6 +356,7 @@ class _PremiumScreenState extends State<PremiumScreen>
         accessToken: googleAuth.accessToken, idToken: googleAuth.idToken,
       );
       final UserCredential userCredential = await _auth.signInWithCredential(credential);
+      await AuditService.tryRecord(action: userCredential.additionalUserInfo?.isNewUser == true ? 'registration' : 'login');
       if (mounted) {
         final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
         await _ensureUserDoc(name: googleUser.displayName);

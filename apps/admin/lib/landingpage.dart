@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'package:flutter/material.dart';
 import 'main.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -77,6 +78,7 @@ class _AdminLandingPageState extends State<AdminLandingPage>
         _isSuccess = true;
       });
       await Future.delayed(const Duration(milliseconds: 500));
+      await AuditService.tryRecord(action: 'login');
       if (mounted) {
         Navigator.pushReplacement(
           context,

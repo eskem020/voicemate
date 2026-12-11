@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -162,6 +163,7 @@ class _CloudState extends State<Cloud> {
       }, SetOptions(merge: true));
 
       await _registerDevice();
+      await AuditService.tryRecord(action: 'cloud_synced');
 
       // Remember it, so reopening the screen never syncs again.
       final prefs = await SharedPreferences.getInstance();

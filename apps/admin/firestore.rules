@@ -99,5 +99,65 @@ match /admin_meta/{id} {
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
     }
+
+    // App-instrumented, append-only events. Privileged IAM writes are outside these rules.
+    match /activity_logs/{eventId} {
+      function validEvent() {
+        let d = request.resource.data;
+        let modules = {'registration': 'auth',
+          'login': 'auth',
+          'logout': 'auth',
+          'email_verification_sent': 'auth',
+          'email_verified': 'auth',
+          'translation_created': 'translation',
+          'translation_deleted': 'translation',
+          'history_cleared': 'translation',
+          'correction_saved': 'correction',
+          'correction_deleted': 'correction',
+          'corrections_reset': 'correction',
+          'training_started': 'training',
+          'training_completed': 'training',
+          'training_failed': 'training',
+          'profile_updated': 'profile',
+          'email_change_requested': 'profile',
+          'account_deletion_requested': 'profile',
+          'feedback_submitted': 'feedback',
+          'badge_created': 'badges',
+          'badge_updated': 'badges',
+          'badge_deleted': 'badges',
+          'user_data_deleted': 'users',
+          'badge_earned': 'progress',
+          'level_updated': 'progress',
+          'streak_updated': 'progress',
+          'challenge_completed': 'progress',
+          'cloud_synced': 'cloud'};
+        return d.keys().hasOnly(['userId', 'userName', 'userEmail', 'userRole',
+          'action', 'module', 'description', 'recordId', 'status', 'createdAt',
+          'notificationId', 'searchTokens'])
+          && d.userId == request.auth.uid
+          && d.userEmail == request.auth.token.get('email', '')
+          && d.userName == request.auth.token.get('name', request.auth.token.get('email', ''))
+          && d.userRole == (isAdmin() ? 'admin' : 'user')
+          && d.action in modules && d.module == modules[d.action]
+          && d.description is string && d.description.size() <= 300
+          && d.recordId is string && d.recordId.size() <= 200
+          && d.status in ['success', 'failure', 'info']
+          && d.createdAt == request.time
+          && d.searchTokens is list && d.searchTokens.size() <= 240
+          && d.notificationId is string
+          && (d.notificationId == '' ||
+            (d.notificationId == eventId && signedIn() &&
+              (isAdmin() ?
+                (!exists(/databases/$(database)/documents/notifications/$(eventId)) &&
+                 getAfter(/databases/$(database)/documents/notifications/$(eventId)).data.auditLogId == eventId) :
+                (!exists(/databases/$(database)/documents/users/$(request.auth.uid)/notifications/$(eventId)) &&
+                 getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/notifications/$(eventId)).data.auditLogId == eventId))))
+          && (signedIn() || d.action in ['login', 'logout', 'registration', 'email_verification_sent'])
+          && (!(d.action in ['badge_created', 'badge_updated', 'badge_deleted', 'user_data_deleted']) || isAdmin());
+      }
+      allow read: if isAdmin();
+      allow create: if request.auth != null && validEvent();
+      allow update, delete: if false;
+    }
   }
 }

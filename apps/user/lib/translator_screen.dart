@@ -1,3 +1,4 @@
+import 'audit_service.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -263,7 +264,8 @@ class _TranslatorScreenState extends State<TranslatorScreen>
       'time':    FieldValue.serverTimestamp(),
       'userId':  uid,
       'mode':    mode,
-    }).then((ref) {
+    }).then((ref) async {
+      await AuditService.tryRecord(action: 'translation_created', recordId: ref.id);
       dev.log('✅ Saved [$mode]: "$trimmed" (id=${ref.id})');
     }).catchError((e) {
       dev.log('❌ Firestore save error: $e');

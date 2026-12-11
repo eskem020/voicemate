@@ -1,3 +1,5 @@
+import 'activity_logs.dart';
+import 'audit_service.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -506,6 +508,7 @@ class _AdminShellState extends State<AdminShell> {
     _NavItem(Icons.star_rounded, 'Feedback'),
     _NavItem(Icons.military_tech_rounded, 'Badges'),
     _NavItem(Icons.analytics_rounded, 'Analytics'),
+    _NavItem(Icons.history_rounded, 'Activity Logs'),
   ];
 
   void _refresh() => setState(() {});
@@ -523,6 +526,7 @@ class _AdminShellState extends State<AdminShell> {
       FeedbackPage(),
       BadgesPage(onChanged: _refresh),
       AnalyticsPage(stats: stats),
+      const ActivityLogsPage(),
     ];
 
     final sidebar = _SidebarContent(
@@ -1106,6 +1110,8 @@ Future<void> _deleteUserEverywhere(String uid) async {
 
   // 3) finally the user document itself
   await userRef.delete();
+  await AuditService.tryRecord(action: 'user_data_deleted', recordId: uid,
+    notification: {'title': 'User data deleted', 'body': 'An administrator removed user data.', 'type': 'activity'});
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -2196,10 +2202,10 @@ class _BadgesPageState extends State<BadgesPage> {
                   if (!isEdit) {
                     data['created_at'] = FieldValue.serverTimestamp();
                   }
-                  await FirebaseFirestore.instance
-                      .collection('badges')
-                      .doc(badge.id)
-                      .set(data, SetOptions(merge: true));
+                  final badgeBatch = FirebaseFirestore.instance.batch();
+                  badgeBatch.set(FirebaseFirestore.instance.collection('badges').doc(badge.id), data, SetOptions(merge: true));
+                  await AuditService.record(batch: badgeBatch, action: isEdit ? 'badge_updated' : 'badge_created', recordId: badge.id,
+                    notification: {'title': isEdit ? 'Badge updated' : 'Badge created', 'body': 'The badge catalog was updated.', 'type': 'activity'});
                 } catch (error) {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -2403,10 +2409,10 @@ class _BadgesPageState extends State<BadgesPage> {
             label: const Text('Delete'),
             onPressed: () async {
               try {
-                await FirebaseFirestore.instance
-                    .collection('badges')
-                    .doc(badge.id)
-                    .delete();
+                final badgeBatch = FirebaseFirestore.instance.batch();
+                badgeBatch.delete(FirebaseFirestore.instance.collection('badges').doc(badge.id));
+                await AuditService.record(batch: badgeBatch, action: 'badge_deleted', recordId: badge.id,
+                  notification: {'title': 'Badge deleted', 'body': 'A badge was removed from the catalog.', 'type': 'activity'});
               } catch (error) {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
