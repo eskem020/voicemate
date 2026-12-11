@@ -28,11 +28,11 @@ flutter pub get
 flutter run -d chrome
 ```
 
-Build each web application separately with `flutter build web --release`; its output is in that app?s `build/web` directory. Deploy the two outputs to separate web sites and add their domains to Firebase Authentication?s authorized domains. Google sign-in requires the Google provider to be enabled.
+Build each web application separately with `flutter build web --release`; its output is in that app's `build/web` directory. Deploy the two outputs to separate web sites and add their domains to Firebase Authentication's authorized domains. Google sign-in requires the Google provider to be enabled.
 
 ## Firebase and administrator access
 
-Web Firebase options are in each app?s `lib/firebase_options.dart`. Client Firebase configuration identifies the project; access is enforced by Firebase Authentication and Firestore rules. Administrator credentials are handed over privately and are not included here. The admin login uses the dedicated IT415 administrator email; it can be overridden at build time with `--dart-define=VOICEMATE_ADMIN_EMAIL=...`.
+Web Firebase options are in each app's `lib/firebase_options.dart`. Client Firebase configuration identifies the project; access is enforced by Firebase Authentication and Firestore rules. Administrator credentials are handed over privately and are not included here. The admin login uses the dedicated IT415 administrator email; it can be overridden at build time with `--dart-define=VOICEMATE_ADMIN_EMAIL=...`.
 
 Review Firestore rules before deployment. The IT415 database and authentication accounts have been copied to the separate project. Private exports, password hashes, OAuth credentials and migration backups are excluded from this repository.
 
@@ -51,7 +51,7 @@ The repository account identifies this IT415 copy?s maintainer; it does not repl
 
 ## Verification (10 December 2026)
 
-Run `flutter test` from each application folder. The current suite has six user tests and one administrator test, covering responsive landing content, navigation into sign-in, recognition-confidence filtering, text similarity, preserving text when cloud correction is unavailable, learning/removing whole-word corrections, and administrator empty-password validation. All seven passed locally.
+Run `flutter test` from each application folder. The suites cover responsive layouts and navigation, speech-text comparison, local corrections, cloud counts, training progress, email-verification access, audit search and administrator validation. The latest targeted email-validation regression run passed both plus-alias acceptance and malformed-address rejection checks.
 
 Separate live Firebase REST checks passed 25 checks for user/admin password sign-in, owner/admin record access, correction and notification persistence, translation/training records, feedback and temporary-record cleanup. These checks do not measure speech recognition accuracy.
 
@@ -121,7 +121,16 @@ Android release verification: version 1.0.0+1 compiled successfully as a signed 
 
 On the signed Android app, the verified test account signed in, actual spoken input appeared in History, a training session was saved, and a correction was taught through the UI. Firebase and the native screens agreed on two completed sessions, one learned correction, one word added, a one-day streak and four saved translation segments. Cloud refreshed the record counts and notifications could be marked read without restarting the app.
 
-The phone test exposed a completion-message bug: training progress (0.3%) was labeled as accuracy. The notification now uses the completed session's estimated speech-clarity score and explicitly labels it as estimated clarity. Training progress, recognition similarity and clarity are separate metrics. These checks demonstrate application behavior, not clinical speech-assessment accuracy. Native Google sign-in passed: Firebase confirmed the Google provider and verified email, and the separate account did not expose the email test account?s History.
+The phone test exposed a completion-message bug: training progress (0.3%) was labeled as accuracy. The notification now uses the completed session's estimated speech-clarity score and explicitly labels it as estimated clarity. Training progress, recognition similarity and clarity are separate metrics. These checks demonstrate application behavior, not clinical speech-assessment accuracy. Native Google sign-in passed: Firebase confirmed the Google provider and verified email, and the separate account did not expose the email test account's History.
 
 
 Profile and Training summary percentages are labeled Progress to match their stored training-progress value. Their legacy time counter is labeled Est. time: it is a session-based estimate, not a measured recording duration. The analysis panel and completion notification separately identify estimated speech clarity.
+
+
+## Latest account workflow verification
+
+The live IT415 user app accepted an actual demo registration using a plus-addressed Gmail alias. The owner received and verified the email; Firebase confirmed `emailVerified`, and the same demo account signed in and reached Translate. The existing verified test account also completed password recovery: its owner changed the password privately, and the updated password passed Firebase and live web sign-in.
+
+A real correction save (`watre` to `water`) changed the unread badge from zero to one while Translate remained open, without reload or navigation. Read all then cleared the unread count, and the Words filter displayed both learned-word events. The latest test account has four speech segments and two learned corrections; screenshots from earlier physical-device tests reflect their state at capture time.
+
+Version 1.0.1+2 shares email validation between sign-up and recovery and accepts valid plus aliases. Both targeted validation regression tests passed. The signed universal Android APK was rebuilt, its release signature and package/assets checked, and version 1.0.1 installed on the Infinix test phone. The full native microphone/training and Google sign-in workflow tests were performed on version 1.0.0.
