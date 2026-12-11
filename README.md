@@ -34,6 +34,8 @@ Build each web application separately with `flutter build web --release`; its ou
 
 ## Firebase and administrator access
 
+Collection paths, field types, ownership, index references and setup steps are documented in [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md).
+
 Web Firebase options are in each app's `lib/firebase_options.dart`. Client Firebase configuration identifies the project; access is enforced by Firebase Authentication and Firestore rules. Administrator credentials are handed over privately and are not included here. The admin login uses the dedicated IT415 administrator email; it can be overridden at build time with `--dart-define=VOICEMATE_ADMIN_EMAIL=...`.
 
 Review Firestore rules before deployment. The IT415 database and authentication accounts have been copied to the separate project. Private exports, password hashes, OAuth credentials and migration backups are excluded from this repository.
