@@ -81,3 +81,14 @@ Deploy both the shared `firestore.rules` and `firestore.indexes.json`. Only the 
 This is application instrumentation, not an independent server trigger or blockchain. Most user actions and bulk user-data deletion record the event after the business operation; network loss between them can leave an event missing. Privileged Firebase/IAM operations and older clients bypass these hooks. Rules prevent app-level editing but do not remove project owners' administrative powers. Logs contain action labels and record IDs rather than copies of speech, passwords or feedback content.
 
 Audit search and responsive admin-screen tests supplement the existing verification tests. Live Firebase checks exercise actor/role/timestamp forgery, admin-only reads, append-only writes, notification linking and every search/filter combination. The Firebase verification email was received and its link successfully verified an actual test mailbox; the standard email-template branding limitation above remains.
+
+
+## Consistent progress and cloud counts
+
+Saving a learned correction from Translate or Training now uses the same Firestore transaction: it saves the correction, counts a newly taught word once and records that day's practice. Editing an existing correction does not award another word. Repeated deletion is safe and cannot make the correction counter negative. Words Added is a lifetime teaching counter; deleting a correction does not remove that historical achievement. Existing older counters are preserved without inventing past practice days.
+
+Training streaks use Manila calendar days across devices. Multiple practices on one day count once; practicing the next day extends the streak, while a gap starts a new streak. The current streak expires after a missed day; the longest streak remains. Profile displays the shared persisted badge-task level used by Progress, instead of a separate XP formula. Progress calculates and publishes that task level when its badge catalog loads.
+
+Cloud reloads actual account records on every entry and listens for later translation/correction changes. It no longer treats a device's old synced flag as permanently current. Counts include only the signed-in user's records. Browser devices are identified as web browsers.
+
+Regression tests cover Manila midnight, repeated same-day practice, consecutive days, missed days, correction create/edit/delete, preserving lifetime achievements, and live Cloud additions/deletions with an old cached synced flag.

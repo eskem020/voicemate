@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'audit_service.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -6,17 +8,21 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Cloud extends StatefulWidget {
-  const Cloud({super.key});
+  const Cloud({super.key, this.firestore, this.auth});
+  final FirebaseFirestore? firestore;
+  final FirebaseAuth? auth;
 
   @override
   State<Cloud> createState() => _CloudState();
 }
 
 class _CloudState extends State<Cloud> {
-  final _db   = FirebaseFirestore.instance;
-  final _auth = FirebaseAuth.instance;
+  late final _db = widget.firestore ?? FirebaseFirestore.instance;
+  late final _auth = widget.auth ?? FirebaseAuth.instance;
 
-  bool   _checking   = true;   // reading the saved "already synced" flag
+  final List<StreamSubscription<dynamic>> _subscriptions = [];
+  bool _refreshPending = false;
+  bool   _checking   = true;   // initial account-data check
   bool   _isSyncing  = false;
   bool   _syncFailed = false;
   bool   _synced     = false;
@@ -43,8 +49,6 @@ class _CloudState extends State<Cloud> {
 
   static const _deviceIdKey = 'clefttune_device_id';
 
-  // Saved per user, so once this device has synced it never syncs again.
-  String _syncedKey(String uid) => 'clefttune_synced_$uid';
 
   @override
   void initState() {
@@ -60,18 +64,26 @@ class _CloudState extends State<Cloud> {
       return;
     }
 
-    final prefs = await SharedPreferences.getInstance();
-    final alreadySynced = prefs.getBool(_syncedKey(uid)) ?? false;
-
-    await _loadCloudData(); // just reads saved numbers, does not sync
-
-    if (alreadySynced) {
-      if (mounted) setState(() { _synced = true; _checking = false; });
-      return; // do NOT sync again
-    }
-
     if (mounted) setState(() => _checking = false);
-    await _syncNow(); // first time only
+    await _syncNow();
+    for (final query in [
+      _db.collection('translations').where('userId', isEqualTo: uid),
+      _db.collection('users').doc(uid).collection('corrections'),
+      _db.collection('users').doc(uid).collection('userdata'),
+    ]) {
+      _subscriptions.add(query.snapshots().listen((_) {
+        if (_isSyncing) { _refreshPending = true; return; }
+        if (mounted) unawaited(_syncNow(recordAudit: false));
+      }, onError: (Object _) {
+        if (mounted) setState(() => _syncFailed = true);
+      }));
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final sub in _subscriptions) { sub.cancel(); }
+    super.dispose();
   }
 
   Future<String> _getStableDeviceId() async {
@@ -84,34 +96,13 @@ class _CloudState extends State<Cloud> {
     return id;
   }
 
-  Future<void> _loadCloudData() async {
-    final uid = _auth.currentUser?.uid;
-    if (uid == null) return;
-    try {
-      final doc = await _db.collection('users').doc(uid).get();
-      if (!doc.exists) return;
-      final data = doc.data()!;
-      final ts   = data['lastSynced'] as Timestamp?;
-      if (mounted) {
-        setState(() {
-          _translationsMB   = (data['translationsMB']   as num?)?.toDouble() ?? 0.0;
-          _correctionsMB    = (data['correctionsMB']    as num?)?.toDouble() ?? 0.0;
-          _otherMB          = (data['otherMB']          as num?)?.toDouble() ?? 0.0;
-          _translationCount = (data['translationCount'] as num?)?.toInt() ?? 0;
-          _correctionCount  = (data['correctionCount']  as num?)?.toInt() ?? 0;
-          _lastSynced       = ts != null ? _formatTime(ts.toDate()) : '';
-        });
-      }
-    } catch (_) {}
-  }
-
   Future<void> _registerDevice() async {
     final uid = _auth.currentUser?.uid;
     if (uid == null) return;
     final deviceId = await _getStableDeviceId();
     String platform = 'Mobile Device';
     try {
-      platform = Theme.of(context).platform == TargetPlatform.iOS ? 'iOS' : 'Android';
+      platform = kIsWeb ? 'Web Browser' : Theme.of(context).platform == TargetPlatform.iOS ? 'iOS' : 'Android';
     } catch (_) {}
     await _db
         .collection('users')
@@ -119,7 +110,7 @@ class _CloudState extends State<Cloud> {
         .collection('devices')
         .doc(deviceId)
         .set({
-      'name':     'Mobile Device ($platform)',
+      'name':     kIsWeb ? 'Web Browser' : 'Mobile Device ($platform)',
       'platform': platform,
       'lastSeen': FieldValue.serverTimestamp(),
       'isActive': true,
@@ -127,7 +118,8 @@ class _CloudState extends State<Cloud> {
     }, SetOptions(merge: true));
   }
 
-  Future<void> _syncNow() async {
+  Future<void> _syncNow({bool recordAudit = true}) async {
+    if (_isSyncing || !mounted) return;
     final uid = _auth.currentUser?.uid;
     if (uid == null) return;
     setState(() { _isSyncing = true; _syncFailed = false; });
@@ -163,11 +155,7 @@ class _CloudState extends State<Cloud> {
       }, SetOptions(merge: true));
 
       await _registerDevice();
-      await AuditService.tryRecord(action: 'cloud_synced');
-
-      // Remember it, so reopening the screen never syncs again.
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_syncedKey(uid), true);
+      if (recordAudit) await AuditService.tryRecord(action: 'cloud_synced');
 
       if (mounted) {
         setState(() {
@@ -184,6 +172,11 @@ class _CloudState extends State<Cloud> {
     } catch (_) {
       if (mounted) {
         setState(() { _isSyncing = false; _syncFailed = true; });
+      }
+    } finally {
+      if (_refreshPending && mounted) {
+        _refreshPending = false;
+        unawaited(_syncNow(recordAudit: false));
       }
     }
   }

@@ -1,3 +1,4 @@
+import 'progress_metrics.dart';
 import 'audit_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -1555,7 +1556,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   //   Admin form (task_defs)      counter read from Firestore
   //   ─────────────────────────   ───────────────────────────────────────
   //   Maintain a streak (days)    longest of trainingStreak / longestStreak
-  //   Add new words               wordsAdded (BadgeTracker.wordAdded)
+  //   Add new words               wordsAdded (shared correction transaction)
   //   Training sessions           trainingSessions (BadgeTracker...)
   //   Phoneme drill score %       phonemeGe{50..100} (BadgeTracker...)
   //
@@ -1702,8 +1703,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final userRef = FirebaseFirestore.instance.collection('users').doc(uid);
       final summaryRef = userRef.collection('records').doc('progress');
       final summarySnap = await summaryRef.get();
-      final oldLongest =
-          (summarySnap.data()?['longestStreak'] as num?)?.toInt() ?? 0;
+      final currentUserData = (await userRef.get()).data() ?? <String, dynamic>{};
+      final summaryLongest = (summarySnap.data()?['longestStreak'] as num?)?.toInt() ?? 0;
+      final userLongest = (currentUserData['longestStreak'] as num?)?.toInt() ?? 0;
+      final oldLongest = userLongest > summaryLongest ? userLongest : summaryLongest;
       final oldHighest =
           (summarySnap.data()?['highestLevel'] as num?)?.toInt() ?? 0;
 
@@ -1913,8 +1916,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ? _parseBadges(badgeSnap.data!)
                 : <_BadgeInfo>[];
             final userData = userSnap.data?.data() ?? {};
-            final streak =
-                (userData['trainingStreak'] as num?)?.toInt() ?? 0;
+            final streak = activeTrainingStreak(userData, DateTime.now());
             int n(String k) => (userData[k] as num?)?.toInt() ?? 0;
             final longest = n('longestStreak');
             // words taught: tracked counter, or at least one per correction

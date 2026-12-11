@@ -543,13 +543,7 @@ class _TranslatorScreenState extends State<TranslatorScreen>
     required String correct,
   }) async {
     try {
-      await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .collection('corrections')
-          .doc(docId)
-          .delete();
-      await _nlp.forgetPattern(wrong, correct);
+      await _nlp.forgetPattern(wrong, correct, documentId: docId);
       dev.log('Correction deleted: "$wrong" → "$correct"');
       await NotificationHelper.wordDeleted(wrong);
       if (mounted) setState(() {});

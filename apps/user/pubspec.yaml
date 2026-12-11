@@ -43,6 +43,7 @@ dev_dependencies:
 
   # Generates the app launcher icons
   flutter_launcher_icons: ^0.14.4
+  fake_cloud_firestore: ^3.1.0
 
 # App icon settings. Run: dart run flutter_launcher_icons
 flutter_launcher_icons:

@@ -1,3 +1,4 @@
+import 'progress_metrics.dart';
 import 'audit_service.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -346,63 +347,25 @@ class NlpService {
     final key = wrong.toLowerCase().trim();
     final val = correct.trim();
 
-    // 1. Update in-memory map
-    _patterns[key] = val;
-
-    // 2. Persist locally (offline support)
-    await _persistLocal();
-
-    // 3. Save to Firestore (account-level, survives logout)
-    final col = _correctionsCol;
-    if (col != null) {
-      await col.doc(key).set({
-        'wrong':     key,
-        'correct':   val,
-        'source':    'user',
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid != null) {
+      await saveLearnedCorrection(FirebaseFirestore.instance, uid, key, val);
     }
-
-    // 4. Update user stats
-    final doc = _userDoc;
-    if (doc == null) return;
-    await doc.set({
-      'training': {
-        'correctionCount': FieldValue.increment(1),
-        'patternCount':    _patterns.length,
-        'lastTrainedAt':   FieldValue.serverTimestamp(),
-      }
-    }, SetOptions(merge: true));
+    _patterns[key] = val;
+    await _persistLocal();
   }
 
   /// Removes a correction from memory, local cache, and Firestore.
   /// The [correct] param is accepted to match the call-site signature
   /// but the Firestore doc is keyed on [wrong] alone.
-  Future<void> forgetPattern(String wrong, String correct) async {
+  Future<void> forgetPattern(String wrong, String correct, {String? documentId}) async {
     final key = wrong.toLowerCase().trim();
-
-    // 1. Remove from in-memory map
-    _patterns.remove(key);
-
-    // 2. Update local cache
-    await _persistLocal();
-
-    // 3. Delete from Firestore
-    final col = _correctionsCol;
-    if (col != null) {
-      await col.doc(key).delete();
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid != null) {
+      await removeLearnedCorrection(FirebaseFirestore.instance, uid, documentId ?? key);
     }
-
-    // 4. Update user stats
-    final doc = _userDoc;
-    if (doc == null) return;
-    await doc.set({
-      'training': {
-        'correctionCount': FieldValue.increment(-1),
-        'patternCount':    _patterns.length,
-        'lastTrainedAt':   FieldValue.serverTimestamp(),
-      }
-    }, SetOptions(merge: true));
+    _patterns.remove(key);
+    await _persistLocal();
   }
 
   Future<void> _saveAiCorrection(String wrong, String correct) async {

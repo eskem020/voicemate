@@ -1,3 +1,4 @@
+import 'progress_metrics.dart';
 import 'audit_service.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -8,76 +9,6 @@ import 'premium.dart';
 //  Gamification helpers — level, XP (badges removed)
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _GamificationHelper {
-  static const List<int> _thresholds = [
-    0, 100, 250, 500, 900, 1400, 2100, 3000, 4200, 6000,
-  ];
-
-  static int computeXp({
-    required int sessionCount,
-    required double trainedHours,
-    required double trainingProgress,
-  }) {
-    return (sessionCount * 10 +
-            trainedHours * 20 +
-            trainingProgress * 100)
-        .round();
-  }
-
-  static int level(int xp) {
-    for (int i = _thresholds.length - 1; i >= 0; i--) {
-      if (xp >= _thresholds[i]) return i + 1;
-    }
-    return 1;
-  }
-
-  static double levelProgress(int xp) {
-    final lvl = level(xp);
-    if (lvl >= _thresholds.length) return 1.0;
-    final start = _thresholds[lvl - 1];
-    final end   = _thresholds[lvl];
-    return ((xp - start) / (end - start)).clamp(0.0, 1.0);
-  }
-
-  static int xpToNext(int xp) {
-    final lvl = level(xp);
-    if (lvl >= _thresholds.length) return 0;
-    return _thresholds[lvl] - xp;
-  }
-
-  static String rankTitle(int lvl) {
-    const titles = [
-      '',
-      'First Breath',
-      'Clear Speaker',
-      'Voice Seeker',
-      'Tone Shaper',
-      'Sound Sculptor',
-      'Clarity Champion',
-      'Vocal Virtuoso',
-      'Resonance Master',
-      'Elite Communicator',
-      'VoiceMate Legend',
-    ];
-    return titles[lvl.clamp(1, 10)];
-  }
-
-  static Color rankColor(int lvl) {
-    if (lvl <= 2)  return const Color(0xFF5A7A96);
-    if (lvl <= 4)  return const Color(0xFF0077B6);
-    if (lvl <= 6)  return const Color(0xFF7B2FBE);
-    if (lvl <= 8)  return const Color(0xFFD4880B);
-    return              const Color(0xFFD63031);
-  }
-
-  /// "Consistent User" badge — earned after 5 sessions
-  static bool isConsistentUser(int sessionCount) => sessionCount >= 5;
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-//  ProfileScreen
-// ─────────────────────────────────────────────────────────────────────────────
-
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -85,8 +16,7 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen>
-    with SingleTickerProviderStateMixin {
+class _ProfileScreenState extends State<ProfileScreen> {
 
   String _name        = '';
   String _email       = '';
@@ -97,8 +27,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   double _trainingProgress = 0.0;
   double _trainedHours     = 0.0;
 
-  late AnimationController _xpCtrl;
-  late Animation<double>   _xpAnim;
+
 
   // ── PALETTE ────────────────────────────────────────────────────────────────
   static const _bg           = Color(0xFFEAF4FB);
@@ -115,18 +44,9 @@ class _ProfileScreenState extends State<ProfileScreen>
   @override
   void initState() {
     super.initState();
-    _xpCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 1200));
-    _xpAnim = Tween<double>(begin: 0, end: 0).animate(
-        CurvedAnimation(parent: _xpCtrl, curve: Curves.easeOut));
     _loadProfile();
   }
 
-  @override
-  void dispose() {
-    _xpCtrl.dispose();
-    super.dispose();
-  }
 
   // ── HELPERS ────────────────────────────────────────────────────────────────
 
@@ -186,10 +106,6 @@ class _ProfileScreenState extends State<ProfileScreen>
           .clamp(0.0, 1.0);
       final th = ((data?['trainedHours'] ?? 0.0) as num).toDouble();
 
-      final xp   = _GamificationHelper.computeXp(
-          sessionCount: sc, trainedHours: th, trainingProgress: tp);
-      final prog = _GamificationHelper.levelProgress(xp);
-
       String name = (data?['name'] ?? '').toString().trim();
       if (name.isEmpty) name = (user.displayName ?? '').trim();
       if (name.isEmpty) name = 'User';
@@ -208,11 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         _isLoading        = false;
       });
 
-      _xpAnim = Tween<double>(begin: 0, end: prog).animate(
-          CurvedAnimation(parent: _xpCtrl, curve: Curves.easeOut));
-      Future.delayed(const Duration(milliseconds: 300), () {
-        if (mounted) _xpCtrl.forward();
-      });
+
     } catch (e) {
       if (!mounted) return;
       final fallbackName = (user.displayName ?? '').trim();
@@ -601,166 +513,33 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   // ── LEVEL CARD ─────────────────────────────────────────────────────────────
   Widget _buildLevelCard() {
-    final xp        = _GamificationHelper.computeXp(
-        sessionCount: _sessionCount,
-        trainedHours: _trainedHours,
-        trainingProgress: _trainingProgress);
-    final lvl       = _GamificationHelper.level(xp);
-    final title     = _GamificationHelper.rankTitle(lvl);
-    final rankColor = _GamificationHelper.rankColor(lvl);
-    final xpToNext  = _GamificationHelper.xpToNext(xp);
-    final isMax     = lvl >= 10;
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: rankColor.withOpacity(0.30)),
-        boxShadow: [
-          BoxShadow(
-            color: rankColor.withOpacity(0.08),
-            blurRadius: 12,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Container(
-              width: 52, height: 52,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: rankColor.withOpacity(0.12),
-                border: Border.all(color: rankColor.withOpacity(0.4), width: 2),
-              ),
-              child: Center(
-                child: Text(
-                  '$lvl',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w900,
-                    color: rankColor,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(children: [
-                    Text('Level $lvl',
-                        style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
-                            color: _textDark)),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: rankColor.withOpacity(0.12),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: rankColor.withOpacity(0.3)),
-                        ),
-                        child: Text(title,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: rankColor,
-                                letterSpacing: 0.3)),
-                      ),
-                    ),
-                  ]),
-                  const SizedBox(height: 3),
-                  Text(
-                    isMax
-                        ? '$xp XP — Maximum level reached!'
-                        : '$xp XP · $xpToNext XP to Level ${lvl + 1}',
-                    style: const TextStyle(fontSize: 11, color: _textSub),
-                  ),
-                ],
-              ),
-            ),
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return const SizedBox.shrink();
+    return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+      stream: FirebaseFirestore.instance.collection('users').doc(uid).snapshots(),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) return const Text('Could not load progress. Please try again.');
+        if (!snapshot.hasData) return const LinearProgressIndicator();
+        final data = snapshot.data!.data() ?? <String, dynamic>{};
+        final level = (data['level'] as num?)?.toInt() ?? 0;
+        final streak = activeTrainingStreak(data, DateTime.now());
+        return Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(color: _card, borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _accentBorder)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Level $level', style: const TextStyle(fontSize: 22,
+              fontWeight: FontWeight.w800, color: _textDark)),
+            const SizedBox(height: 8),
+            Text('$streak-day training streak', style: const TextStyle(color: _textSub)),
+            const SizedBox(height: 8),
+            const Text('Your level is the number of completed badge tasks. Open Progress to review your tasks.',
+              style: TextStyle(color: _textSub)),
           ]),
-
-          const SizedBox(height: 16),
-
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Container(
-              height: 10,
-              color: rankColor.withOpacity(0.12),
-              child: AnimatedBuilder(
-                animation: _xpAnim,
-                builder: (_, __) => FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: isMax ? 1.0 : _xpAnim.value.clamp(0.0, 1.0),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      gradient: LinearGradient(
-                        colors: [
-                          rankColor.withOpacity(0.7),
-                          rankColor,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: List.generate(10, (i) {
-              final mileLvl = i + 1;
-              final reached = lvl >= mileLvl;
-              return Tooltip(
-                message: _GamificationHelper.rankTitle(mileLvl),
-                child: Container(
-                  width: 18, height: 18,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: reached
-                        ? rankColor
-                        : rankColor.withOpacity(0.12),
-                    border: Border.all(
-                      color: reached
-                          ? rankColor
-                          : rankColor.withOpacity(0.25),
-                      width: 1.5,
-                    ),
-                  ),
-                  child: Center(
-                    child: Text(
-                      '$mileLvl',
-                      style: TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.w700,
-                        color: reached ? Colors.white : rankColor.withOpacity(0.5),
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            }),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
-
-  // ── WIDGETS ────────────────────────────────────────────────────────────────
 
   Widget _buildTopBar() {
     return Padding(
@@ -795,7 +574,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Widget _buildAvatarSection() {
     final initials = _initials(_name);
-    final isConsistent = _GamificationHelper.isConsistentUser(_sessionCount);
+    final isConsistent = _sessionCount >= 5;
 
     return Column(children: [
       Container(

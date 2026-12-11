@@ -1,3 +1,4 @@
+import 'progress_metrics.dart';
 import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:firebase_auth/firebase_auth.dart';
@@ -35,9 +36,6 @@ class BadgeTracker {
     }
   }
 
-  static String _dayKey(DateTime d) =>
-      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-
   /// Counts today as a training day (once per day) and keeps the streak.
   static Future<void> _touchStreak() async {
     final ref = _me();
@@ -45,33 +43,7 @@ class BadgeTracker {
     try {
       await FirebaseFirestore.instance.runTransaction((tx) async {
         final data = (await tx.get(ref)).data() ?? <String, dynamic>{};
-        final now = DateTime.now();
-        final today = _dayKey(now);
-        final last = data['lastTrainingDay'] as String?;
-        if (last == today) return;
-
-        final yesterday = _dayKey(DateTime(now.year, now.month, now.day)
-            .subtract(const Duration(days: 1)));
-        final current = (data['trainingStreak'] as num?)?.toInt() ?? 0;
-        final int next;
-        if (last == yesterday) {
-          next = current + 1;
-        } else if (last == null && current > 0) {
-          next = current; // streak from before day-tracking existed
-        } else {
-          next = 1;
-        }
-        final longest = (data['longestStreak'] as num?)?.toInt() ?? 0;
-
-        tx.set(
-          ref,
-          {
-            'trainingStreak':  next,
-            'lastTrainingDay': today,
-            'longestStreak':   next > longest ? next : longest,
-          },
-          SetOptions(merge: true),
-        );
+        tx.set(ref, trainingDayUpdate(data, DateTime.now()), SetOptions(merge: true));
       });
     } catch (e) {
       debugPrint('BadgeTracker streak failed: $e');
@@ -801,7 +773,7 @@ class _TrainedVoiceScreenState extends State<TrainedVoiceScreen>
                   });
                   await _saveTrainingProgress();
                   await NotificationHelper.wordAdded(correctWord);
-                  await BadgeTracker.wordAdded(); // badge task: new word
+                  // learnPattern atomically tracks the new word and training day.
                 }
                 if (mounted) Navigator.pop(context);
               },
