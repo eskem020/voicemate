@@ -36,10 +36,10 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyD9lgM6F2qU5oMBytqy_H-I0tXn1nIE8SY',
-    appId: '1:756813986418:android:edc4e7239da11cd07620eb',
-    messagingSenderId: '756813986418',
-    projectId: 'appcleft2026-55337',
-    storageBucket: 'appcleft2026-55337.firebasestorage.app',
+    apiKey: 'AIzaSyBNVbU4d9e66ZSLNIjETtdneVX8xJuU-zc',
+    appId: '1:437272787574:android:ac4bc43bc26965f4637d57',
+    messagingSenderId: '437272787574',
+    projectId: 'voicemate-c74ef',
+    storageBucket: 'voicemate-c74ef.firebasestorage.app',
   );
 }

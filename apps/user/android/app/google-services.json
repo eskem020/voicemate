@@ -1,41 +1,41 @@
 {
   "project_info": {
-    "project_number": "756813986418",
-    "project_id": "appcleft2026-55337",
-    "storage_bucket": "appcleft2026-55337.firebasestorage.app"
+    "project_number": "437272787574",
+    "project_id": "voicemate-c74ef",
+    "storage_bucket": "voicemate-c74ef.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:756813986418:android:edc4e7239da11cd07620eb",
+        "mobilesdk_app_id": "1:437272787574:android:ac4bc43bc26965f4637d57",
         "android_client_info": {
-          "package_name": "com.example.homepage"
+          "package_name": "app.voicemate.it415"
         }
       },
       "oauth_client": [
         {
-          "client_id": "756813986418-ecga38fp6s48vqpuat83urjgla3i0tso.apps.googleusercontent.com",
+          "client_id": "437272787574-hkt7se69ntbmrj3gue35qv1elrmalgkl.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.homepage",
-            "certificate_hash": "ec770fcf5998167000ea276bcf779d53dc4318c7"
+            "package_name": "app.voicemate.it415",
+            "certificate_hash": "9eacf614c561236bcdc0161bd997f19c147aaa86"
           }
         },
         {
-          "client_id": "756813986418-j2dgokq3hi229seu3hdhh6pn68pckint.apps.googleusercontent.com",
+          "client_id": "437272787574-53i90dder2skmr80k47ccg8l8in04n5q.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyD9lgM6F2qU5oMBytqy_H-I0tXn1nIE8SY"
+          "current_key": "AIzaSyBNVbU4d9e66ZSLNIjETtdneVX8xJuU-zc"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "756813986418-j2dgokq3hi229seu3hdhh6pn68pckint.apps.googleusercontent.com",
+              "client_id": "437272787574-53i90dder2skmr80k47ccg8l8in04n5q.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

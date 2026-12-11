@@ -38,7 +38,7 @@ Review Firestore rules before deployment. The IT415 database and authentication 
 
 ## Current limitations
 
-Both Flutter web release builds passed on Vercel using Flutter 3.50.2. Both production URLs return HTTP 200. Initial page rendering is checked separately from authenticated feature testing; a complete feature regression test remains pending. Android/native Firebase options and platform files still refer to the upstream project and require separate registration before producing an IT415 native build. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
+Both Flutter web release builds passed on Vercel using Flutter 3.50.2. Both production URLs return HTTP 200. Initial page rendering is checked separately from authenticated feature testing; a complete feature regression test remains pending. The user Android application now targets the separate IT415 Firebase project. Installation, Google sign-in and actual microphone checks on a physical phone remain pending. iOS and administrator native targets are not configured for IT415. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
 
 ## Source provenance
 
@@ -92,3 +92,26 @@ Training streaks use Manila calendar days across devices. Multiple practices on 
 Cloud reloads actual account records on every entry and listens for later translation/correction changes. It no longer treats a device's old synced flag as permanently current. Counts include only the signed-in user's records. Browser devices are identified as web browsers.
 
 Regression tests cover Manila midnight, repeated same-day practice, consecutive days, missed days, correction create/edit/delete, preserving lifetime achievements, and live Cloud additions/deletions with an old cached synced flag.
+
+
+## Android application
+
+`apps/user` is also the Flutter Android client. Its package/application ID is `app.voicemate.it415`, its label is VoiceMate, and both `lib/firebase_options.dart` and `android/app/google-services.json` target `voicemate-c74ef`. The web client continues using that project's existing web registration. The Android ID is separate from the upstream application.
+
+The release signing certificate's SHA-1 and SHA-256 are registered with the destination Firebase Android app. Keep the corresponding keystore and its passwords privately: updates to this APK must use the same signing key. These files and `android/key.properties` are ignored by Git.
+
+For a signed build, create `apps/user/android/key.properties` locally:
+
+```properties
+storeFile=/absolute/path/to/private-release.jks
+storePassword=YOUR_PRIVATE_STORE_PASSWORD
+keyAlias=YOUR_PRIVATE_KEY_ALIAS
+keyPassword=YOUR_PRIVATE_KEY_PASSWORD
+```
+
+Use JDK 17, Gradle 9.3.1, Android Gradle Plugin 9.1.1, Android SDK 36 and NDK 28.2.13676358 with Flutter 3.50.2. These satisfy the [Flutter Android build-tool minimums](https://docs.flutter.dev/release/breaking-changes/android-build-tool-minimum-versions); the Gradle wrapper includes the official distribution SHA-256 checksum. Configure the local SDK paths in `android/local.properties`, then run `flutter pub get` and `flutter build apk --release` from `apps/user`. The APK is produced at `build/app/outputs/flutter-apk/app-release.apk`. Release signing uses the private configuration rather than the debug key. Without private signing material, use a debug build for local development; do not distribute an unsigned release.
+
+Android declares internet, microphone, speech-recognition service visibility and Bluetooth headset permissions. The user must grant applicable runtime permissions on the device. Use an available Android speech-recognition service; actual microphone behavior and Google sign-in must be checked on the installed app. Email/password verification uses the same accounts and server-side verified-email gate as the web client. A compiled APK alone does not prove those physical-device tests passed.
+
+
+Android release verification: version 1.0.0+1 compiled successfully as a signed universal APK for ARMv7, ARM64 and x86-64. Static checks confirmed the application ID, VoiceMate label, microphone/internet permissions, packaged Flutter code/assets, non-debuggable release flag and the registered release certificate. Physical-device installation, speech recognition and Google sign-in remain pending; no successful phone test is claimed.
