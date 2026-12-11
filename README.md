@@ -56,3 +56,15 @@ Run `flutter test` from each application folder. The current suite has six user 
 Separate live Firebase REST checks passed 25 checks for user/admin password sign-in, owner/admin record access, correction and notification persistence, translation/training records, feedback and temporary-record cleanup. These checks do not measure speech recognition accuracy.
 
 The live user website was checked in Chrome with a designated test account. Translation, training, history, cloud, notifications, progress and rating pages rendered. A correction was saved through the UI and remained visible after a page reload; sign-in also persisted. Live microphone recognition, a recorded training session and administrator dashboard browser checks remain pending. Claude cloud correction and Azure pronunciation assessment are not configured; local learned corrections are tested separately.
+
+## Registration email verification
+
+Regular users must verify their Firebase Authentication email before accessing the main application. New registrations and returning unverified accounts see the verification screen, which automatically sends an email, offers a resend after a 60-second cooldown and refreshes the user and ID token after verification. Profiles are initialized after verification; existing profiles are preserved. Google users whose provider has already verified their email can proceed.
+
+Deploy the matching `firestore.rules` file to `voicemate-c74ef`: protected account records require the trusted `email_verified` token claim. The dedicated administrator UID retains admin-site access. Do not use a Firestore profile field to grant verification. Both app folders contain the same rules for this shared project.
+
+The action link uses Firebase Authentication's hosted handler and returns to the user website. Firebase validates action codes and rejects invalid, expired or consumed codes. Actual email receipt and verification must be checked with an accessible test mailbox; `.example` accounts cannot complete the email flow. Existing unverified test accounts will now be blocked intentionally.
+
+The Firebase configuration API currently rejects verification-template changes with `EMAIL_TEMPLATE_UPDATE_NOT_ALLOWED`. The standard Firebase verification-email template remains in use; a custom logo/HTML email is not claimed as complete. The application verification screen uses VoiceMate branding.
+
+Verification regression tests cover unverified access blocking, one initial send, persisted resend cooldown, refusal to unlock before confirmation, retry after a failed send, verified completion and narrow-screen sign-out. These extend the user suite to twelve passing tests.

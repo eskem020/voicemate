@@ -12,6 +12,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'translator_screen.dart';
 import 'landing_page.dart';
 import 'premium.dart';
+import 'email_verification.dart';
 import 'package:intl/intl.dart';
 
 
@@ -93,7 +94,7 @@ class _RootRouterState extends State<RootRouter> {
   // make a new stream, StreamBuilder would resubscribe and flash the loading
   // state, and the app would not move on to AppShell after login.
   late final Stream<User?> _authStream =
-      FirebaseAuth.instance.authStateChanges();
+      FirebaseAuth.instance.userChanges();
 
   @override
   void initState() {
@@ -143,7 +144,16 @@ class _RootRouterState extends State<RootRouter> {
         // Signed in and the login screen is done (or was never opened,
         // e.g. the user was already signed in when the app started).
         if (signedIn && !_showLogin) {
-          return const AppShell();
+          final user = FirebaseAuth.instance.currentUser ?? snapshot.data!;
+          return EmailAccessGate(
+            emailVerified: user.emailVerified,
+            verifiedChild: VerifiedProfileGate(user: user, child: const AppShell()),
+            unverifiedChild: EmailVerificationScreen(
+              key: ValueKey(user.uid),
+              actions: FirebaseEmailVerificationActions(FirebaseAuth.instance),
+              onVerified: _onLoginSuccess,
+            ),
+          );
         }
 
         // Not signed in, or just signed in and the login screen is still

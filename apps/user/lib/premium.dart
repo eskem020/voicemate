@@ -227,12 +227,12 @@ class _PremiumScreenState extends State<PremiumScreen>
     // parent's onLogin handler is reported separately from a Firebase error.
     if (!authSucceeded || !mounted) return;
 
-    // New account: Firebase has already signed the user in, so go straight to
-    // the main screen (no blocking dialog) with a short welcome message.
+    // RootRouter sends an unverified account to the verification screen.
+    // Profiles and main features are available only after verification.
     await _ensureUserDoc();
     if (!mounted) return;
     if (!isLoginMode) {
-      _snack("Account created! Welcome to VoiceMate.", isError: false);
+      _snack("Account created. Verify your email to continue.", isError: false);
     }
     _finishLogin();
   }
@@ -242,7 +242,7 @@ class _PremiumScreenState extends State<PremiumScreen>
   // name the user edited later. Never blocks or breaks login if it fails.
   Future<void> _ensureUserDoc({String? name}) async {
     final user = _auth.currentUser;
-    if (user == null) return;
+    if (user == null || !user.emailVerified) return;
     try {
       final ref = FirebaseFirestore.instance.collection('users').doc(user.uid);
       final snap = await ref.get().timeout(const Duration(seconds: 8));

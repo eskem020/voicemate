@@ -2,12 +2,14 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() {
-      return request.auth != null;
+    function isAdmin() {
+      return request.auth != null
+             && request.auth.uid == 'voicemate-it415-acido-admin';
     }
 
-    function isAdmin() {
-      return signedIn() && request.auth.uid == 'voicemate-it415-acido-admin';
+    function signedIn() {
+      return request.auth != null
+             && (request.auth.token.email_verified == true || isAdmin());
     }
 
     match /translations/{translationId} {
