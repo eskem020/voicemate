@@ -996,7 +996,7 @@ class _TrainedVoiceScreenState extends State<TrainedVoiceScreen>
             children: [
               Text('${_nlp.patternCount} patterns learned',
                   style: const TextStyle(color: Colors.white70, fontSize: 11)),
-              Text('${_trainedHours.toStringAsFixed(1)}h trained',
+              Text('${_trainedHours.toStringAsFixed(1)}h estimated practice',
                   style: const TextStyle(color: Colors.white70, fontSize: 11)),
             ],
           ),
@@ -1014,9 +1014,9 @@ class _TrainedVoiceScreenState extends State<TrainedVoiceScreen>
       children: [
         _statChip(Icons.mic_rounded, '$_sessionCount', 'Sessions'),
         const SizedBox(width: 10),
-        _statChip(Icons.track_changes_rounded, '${(_trainingProgress * 100).toStringAsFixed(0)}%', 'Accuracy'),
+        _statChip(Icons.track_changes_rounded, '${(_trainingProgress * 100).toStringAsFixed(0)}%', 'Progress'),
         const SizedBox(width: 10),
-        _statChip(Icons.timer_outlined, '${_trainedHours.toStringAsFixed(1)}h', 'Trained'),
+        _statChip(Icons.timer_outlined, '${_trainedHours.toStringAsFixed(1)}h', 'Est. time'),
       ],
     );
   }

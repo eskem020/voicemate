@@ -122,3 +122,6 @@ Android release verification: version 1.0.0+1 compiled successfully as a signed 
 On the signed Android app, the verified test account signed in, actual spoken input appeared in History, a training session was saved, and a correction was taught through the UI. Firebase and the native screens agreed on one completed session, one learned correction, one word added, a one-day streak and four saved translation segments. Cloud refreshed the record counts and notifications could be marked read without restarting the app.
 
 The phone test exposed a completion-message bug: training progress (0.3%) was labeled as accuracy. The notification now uses the completed session's estimated speech-clarity score and explicitly labels it as estimated clarity. Training progress, recognition similarity and clarity are separate metrics. These checks demonstrate application behavior, not clinical speech-assessment accuracy. Native Google sign-in is still untested.
+
+
+Profile and Training summary percentages are labeled Progress to match their stored training-progress value. Their legacy time counter is labeled Est. time: it is a session-based estimate, not a measured recording duration. The analysis panel and completion notification separately identify estimated speech clarity.
