@@ -7,6 +7,7 @@ Davao del Norte State College, Institute of Computing
 
 ## Live websites
 
+- Public product showcase: https://voicemate-showcase-it415.vercel.app/
 - User application: https://voicemate-it415.vercel.app/
 - Administrator dashboard: https://voicemate-admin-it415.vercel.app/
 
