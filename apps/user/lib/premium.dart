@@ -1,4 +1,5 @@
 import 'audit_service.dart';
+import 'email_validation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode, debugPrint;
 import 'package:firebase_auth/firebase_auth.dart';
@@ -180,7 +181,7 @@ class _PremiumScreenState extends State<PremiumScreen>
     final email    = emailController.text.trim();
     final password = passwordController.text.trim();
     if (email.isEmpty || password.isEmpty) { _snack("Please fill all fields", isError: true); return; }
-    if (!RegExp(r'^[\w\.-]+@[\w\.-]+\.\w{2,}$').hasMatch(email)) { _snack("Enter a valid email address", isError: true); return; }
+    if (!isValidAccountEmail(email)) { _snack("Enter a valid email address", isError: true); return; }
     if (password.length < 6) { _snack("Password must be at least 6 characters", isError: true); return; }
     if (!isLoginMode && _passwordStrength < 2) { _snack("Please use a stronger password", isError: true); return; }
     setState(() => isLoading = true);
@@ -1135,7 +1136,7 @@ class _ForgotPasswordScreenState extends State<_ForgotPasswordScreen>
     super.dispose();
   }
 
-  bool _isValidEmail(String e) => RegExp(r'^[\w\.-]+@[\w\.-]+\.\w{2,}$').hasMatch(e);
+  bool _isValidEmail(String e) => isValidAccountEmail(e);
 
   Future<void> _sendReset() async {
     final email = _emailCtrl.text.trim();
