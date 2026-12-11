@@ -11,7 +11,7 @@ Davao del Norte State College, Institute of Computing
 - User application: https://voicemate-it415.vercel.app/
 - Administrator dashboard: https://voicemate-admin-it415.vercel.app/
 
-Both are deployed in Acido's Vercel team (`eskem`) and connected to this repository. Administrator credentials are provided privately.
+These websites are deployed in Acido's Vercel team (`eskem`) and connected to this repository. Administrator credentials are provided privately.
 
 ## Source layout
 
@@ -40,7 +40,9 @@ Review Firestore rules before deployment. The IT415 database and authentication 
 
 ## Current limitations
 
-Both Flutter web release builds passed on Vercel using Flutter 3.50.2. Both production URLs return HTTP 200. Initial page rendering is checked separately from authenticated feature testing; a complete feature regression test remains pending. The user Android application now targets the separate IT415 Firebase project. Installation, email/password sign-in and actual microphone/training workflows were verified on an Infinix Android phone. Native Google sign-in also passed on the same phone. iOS and administrator native targets are not configured for IT415. The optional Claude integration currently has an unimplemented API-key resolver; no AI service key is included. Local corrections and other features require runtime verification.
+Both Flutter web applications are deployed. Tested core workflows include actual registration and email verification, password recovery and new-password sign-in, microphone/training on Android, learned corrections, saved History, Cloud, Progress, notifications and administrator navigation/search. The separate product showcase passed 24 live interaction/responsive checks and 19 live download/media checks, including real video playback and chapter seeking.
+
+The user Android app targets the separate IT415 Firebase project and uses a registered release signing certificate. iOS and administrator native targets are not configured for IT415. Optional Claude cloud correction and Azure pronunciation assessment are not configured; learned word replacements and estimated practice feedback are documented separately. Destructive account/data actions were not performed for the showcase capture.
 
 ## Source provenance
 
